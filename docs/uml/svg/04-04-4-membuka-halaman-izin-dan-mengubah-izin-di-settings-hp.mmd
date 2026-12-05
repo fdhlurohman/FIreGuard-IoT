@@ -1,0 +1,54 @@
+sequenceDiagram
+    autonumber
+    actor U as Pengguna
+    participant MA as MainActivity
+    participant SA as SettingsActivity
+    participant PH as PermissionHelper
+    participant OS as Android Settings
+    participant PM as PackageManager
+
+    U->>MA: Ketuk ikon gear btn_settings
+    MA->>SA: startActivity(SettingsActivity)
+    SA->>SA: onCreate(), addNotificationRow s.d. addAppInfoRow
+    SA->>SA: onResume()
+    SA->>PH: notificationAllowed(), canUseFullScreenIntent(), canDrawOverlays(), isIgnoringBatteryOptimizations()
+    PH->>PM: checkSelfPermission / areNotificationsEnabled / canDrawOverlays
+    PM-->>PH: hasil izin
+    PH-->>SA: status tiap baris
+    SA->>SA: refreshRows() dan applyStatus()
+    SA->>U: Ringkasan "x dari y izin wajib sudah aktif"
+
+    U->>SA: Ketuk baris izin
+    alt Izin notifikasi
+        alt API 33+ dan belum diberikan
+            SA->>OS: requestPermissions(POST_NOTIFICATIONS)
+            OS-->>SA: onRequestPermissionsResult()
+            SA->>SA: refreshRows()
+        else Sudah diberikan atau API lebih lama
+            SA->>PH: openAppNotificationSettings(context)
+            PH->>OS: ACTION_APP_NOTIFICATION_SETTINGS
+        end
+    else Full-screen intent
+        alt Android 14+
+            SA->>PH: openFullScreenIntentSettings(context)
+            PH->>OS: ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT
+        else Android lebih lama
+            SA->>U: Toast "izin otomatis, tidak ada pengaturan tambahan"
+        end
+    else Overlay
+        SA->>PH: openOverlaySettings(context)
+        PH->>OS: ACTION_MANAGE_OVERLAY_PERMISSION
+    else Baterai
+        SA->>PH: openBatterySettings(context)
+        PH->>OS: ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
+    else Autostart MIUI
+        SA->>PH: openAutostartSettings(context)
+        PH->>OS: 4 komponen com.miui.securitycenter
+    else Info Aplikasi
+        SA->>PH: openAppDetails(context)
+        PH->>OS: ACTION_APPLICATION_DETAILS_SETTINGS
+    end
+
+    U->>SA: Kembali ke halaman izin
+    SA->>SA: onResume() lalu refreshRows()
+    SA->>U: Status baris diperbarui

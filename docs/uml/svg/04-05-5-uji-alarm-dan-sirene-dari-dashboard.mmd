@@ -1,0 +1,33 @@
+sequenceDiagram
+    autonumber
+    actor U as Pengguna
+    participant MA as MainActivity
+    participant PH as PermissionHelper
+    participant AA as AlarmActivity
+    participant SP as SirenPlayer
+    participant FB as Firebase RTDB
+
+    U->>MA: Ketuk btn_test_alarm
+    MA->>MA: ensureAlarmPermissions()
+    alt POST_NOTIFICATIONS belum diberikan
+        MA->>U: requestNotificationPermission() + Toast
+    else Full-screen intent belum aktif
+        MA->>PH: openFullScreenIntentSettings()
+        PH-->>U: Halaman Settings HP
+    else Overlay belum aktif
+        MA->>PH: openOverlaySettings()
+        PH-->>U: Toast dan halaman Settings HP
+    end
+    MA->>AA: startActivity(EXTRA_TEST true, EXTRA_SMOKE, EXTRA_FLAME true)
+    AA->>AA: testMode = true
+    AA->>AA: configureLockScreenBehaviour()
+    AA->>AA: updateCause(smoke, flame)
+    AA->>AA: startPulseAnimation()
+    AA->>SP: start()
+    SP-->>U: Sirene 800-1400 Hz dan volume alarm maksimum
+    AA->>AA: vibrator waveform berulang
+    AA->>FB: addValueEventListener(/device)
+    U->>AA: Matikan alarm dan nonaktifkan alat
+    AA->>FB: updateChildren(sistem_aktif false, status_bahaya false)
+    AA->>SP: stop()
+    AA->>AA: AlarmState.reset(), finish()

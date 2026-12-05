@@ -1,0 +1,10 @@
+flowchart TD
+    A([Pengguna mengetuk sakelar]) --> B{"bindingSwitch == true ?"}
+    B -->|"Ya"| C([Diabaikan, ini pembaruan UI])
+    B -->|"Tidak"| D["systemActive = isChecked"]
+    D --> E["renderDashboard()"]
+    E --> F["deviceRef.child('sistem_aktif').setValue(isChecked)"]
+    F --> G{"Hasil penulisan"}
+    G -->|"Berhasil"| H([Status tersimpan di Firebase])
+    G -->|"Gagal"| I["Toast toast_control_failed"]
+    I --> H

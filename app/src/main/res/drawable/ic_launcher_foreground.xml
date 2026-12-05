@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Gelombang sinyal IoT -->
+    <path
+        android:pathData="M74,32 A10,10 0 0,1 84,42"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="3.4"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M70,25 A18,18 0 0,1 88,43"
+        android:strokeColor="#0EA5E9"
+        android:strokeWidth="3.4"
+        android:strokeLineCap="round" />
+
+    <!-- Perisai putih-perak -->
+    <path android:pathData="M54,25 L77,34 V55 C77,71 67,82 54,86.5 C41,82 31,71 31,55 V34 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="31"
+                android:startY="25"
+                android:endX="77"
+                android:endY="86"
+                android:startColor="#FFFFFF"
+                android:endColor="#CBD5E1" />
+        </aapt:attr>
+    </path>
+
+    <!-- Nyala api gradasi oranye-merah -->
+    <path android:pathData="M54,41 C54,48 48.5,50.5 48.5,57 C48.5,61.9 52,65 56.2,65 C60.4,65 63.8,61.6 63.8,56.3 C63.8,50.4 54,48 54,41 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="49"
+                android:startY="41"
+                android:endX="64"
+                android:endY="65"
+                android:startColor="#F97316"
+                android:endColor="#EF4444" />
+        </aapt:attr>
+    </path>
+</vector>

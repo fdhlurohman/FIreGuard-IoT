@@ -1,0 +1,25 @@
+flowchart TD
+    A([Mulai]) --> B["MainActivity.onCreate()"]
+    B --> C["bindViews()"]
+    C --> D["setupSwitch()"]
+    D --> E["setupTestAlarmButton()"]
+    E --> F["setupSettingsButton()"]
+    F --> G["attachRealtimeListeners()"]
+    G --> H["renderDashboard()"]
+    H --> I["onStart()"]
+    I --> J["startMonitoringService()"]
+    J --> K["ticker.post(tick) tiap 1000 ms"]
+    K --> L["onResume()"]
+    L --> M["updateSettingsButton()"]
+    M --> N{"permissionsReady() ?"}
+    N -->|"Ya"| O["requestNotificationPermission()"]
+    N -->|"Tidak"| P{"prefs permission_onboarding_shown ?"}
+    P -->|"Sudah"| O
+    P -->|"Belum"| Q["set prefs = true"]
+    Q --> R["Tampilkan MaterialAlertDialog onboarding"]
+    R --> S{"Pilihan pengguna"}
+    S -->|"Atur Sekarang"| T["openSettingsScreen()"]
+    S -->|"Nanti Saja"| O
+    T --> U["SettingsActivity"]
+    O --> V["Dashboard aktif"]
+    V --> W([Selesai])

@@ -1,0 +1,28 @@
+flowchart TD
+    A([FireMonitorService dimulai]) --> B["onCreate()"]
+    B --> C["createChannels(): fireguard_monitor dan fireguard_alarm"]
+    C --> D["startForegroundSafely()"]
+    D --> E["attachListener() ke /device"]
+    E -->     F["onDataChange(snapshot)"]
+
+    F --> G["Baca sistem_aktif, status_bahaya, kadar_asap, terdeteksi_api"]
+    G --> H{"sistem_aktif DAN status_bahaya ?"}
+    H -->|"Tidak"| I["AlarmState.reset()"]
+    I --> J["cancelAlarmNotification()"]
+    J --> K([Menunggu data berikutnya])
+    H -->|"Ya"| L{"AlarmState.isAlarmVisible() atau isMuted() ?"}
+    L -->|"Ya"| K
+    L -->|"Tidak"| M{"now - lastAlarmLaunch < 15000 ms ?"}
+    M -->|"Ya"| K
+    M -->|"Tidak"| N["lastAlarmLaunch = now"]
+    N --> O["launchAlarm(smoke, flame)"]
+    O --> P["Buat notifikasi channel alarm + setFullScreenIntent"]
+    P --> Q["startActivity(AlarmActivity)"]
+    Q --> R["AlarmActivity.onCreate()"]
+    R --> S["AlarmState.setAlarmVisible(true), setMuted(false)"]
+    S --> T["SirenPlayer.start() dan vibrator waveform"]
+    T --> U["attachRealtimeDetails()"]
+    U --> V{"testMode == false DAN status_bahaya/sistem_aktif berubah false ?"}
+    V -->|"Ya"| W["finish()"]
+    V -->|"Tidak"| X([Layar alarm tetap tampil])
+    W --> K

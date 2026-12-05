@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Tanya-Jawab Presentasi Proyek — FireGuard IoT</title>
+<style>
+  @page { size: A4; margin: 17mm 15mm 15mm 15mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Trebuchet MS", Arial, sans-serif;
+    font-size: 10.2pt;
+    line-height: 1.55;
+    color: #1f2937;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  h1, h2, h3 { color: #111827; margin: 0; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.9pt;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 0 3px;
+    border-radius: 3px;
+  }
+  .cover { height: 254mm; display: flex; flex-direction: column; justify-content: center; page-break-after: always; }
+  .cover .eyebrow {
+    font-size: 9pt; letter-spacing: .24em; text-transform: uppercase;
+    color: #b91c1c; font-weight: 700; margin-bottom: 7mm;
+  }
+  .cover h1 { font-size: 33pt; line-height: 1.12; margin-bottom: 4mm; }
+  .cover h1 em { color: #b91c1c; font-style: normal; }
+  .cover .sub { font-size: 12.5pt; color: #475569; margin: 0 0 8mm; }
+  .cover .rule { width: 52mm; height: 1.4mm; background: #b91c1c; margin-bottom: 8mm; }
+  .cover .meta { font-size: 10pt; color: #64748b; line-height: 1.9; }
+  .cover .meta b { color: #334155; font-weight: 600; }
+
+  section { page-break-before: always; }
+  section.first { page-break-before: auto; }
+  h2.sec {
+    font-size: 19pt; line-height: 1.2; margin: 0 0 2mm;
+    padding-bottom: 3mm; border-bottom: 1.2pt solid #e2e8f0;
+  }
+  h2.sec span.no {
+    display: inline-block; min-width: 11mm; height: 11mm; line-height: 11mm;
+    text-align: center; background: #b91c1c; color: #fff;
+    border-radius: 2mm; font-size: 11pt; margin-right: 3mm; vertical-align: 2mm;
+  }
+  p.lead { color: #64748b; font-size: 9.6pt; margin: 4mm 0 6mm; }
+
+  .qa { break-inside: avoid; page-break-inside: avoid; margin: 0 0 6.5mm; }
+  .q {
+    font-weight: 600; color: #111827; font-size: 10.6pt;
+    border-left: 3pt solid #b91c1c; padding-left: 3mm; margin-bottom: 1.8mm;
+  }
+  .q .n { color: #b91c1c; }
+  .a { padding-left: 3.9mm; }
+  .a p { margin: 0 0 1.8mm; }
+  .a ul, .a ol { margin: 0 0 1.8mm; padding-left: 5mm; }
+  .a li { margin-bottom: .8mm; }
+  .a .hint {
+    display: block; margin-top: 1.5mm; padding: 2mm 2.6mm;
+    background: #f8fafc; border-left: 2pt solid #cbd5e1;
+    font-size: 9.2pt; color: #475569;
+  }
+  .a .hint b { color: #334155; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.4pt; margin: 2mm 0 4mm; }
+  th, td { text-align: left; padding: 1.7mm 2.4mm; border-bottom: .4pt solid #e2e8f0; vertical-align: top; }
+  th { color: #64748b; font-size: 8.4pt; letter-spacing: .06em; text-transform: uppercase; }
+  td.k { color: #334155; font-weight: 600; width: 44mm; }
+  table.kelas th:first-child, table.kelas td:first-child { width: 36mm; }
+  table.kelas th:last-child, table.kelas td:last-child { width: 52mm; }
+
+  .toc { font-size: 10pt; }
+  .toc .row { display: flex; padding: 2.2mm 0; border-bottom: .4pt solid #e2e8f0; }
+  .toc .row b { width: 12mm; color: #b91c1c; }
+  .toc .row .t { flex: 1; }
+  .toc .row .c { color: #94a3b8; font-size: 9pt; }
+
+  .callout {
+    background: #fff7f7; border: .6pt solid #fecaca; border-left: 3pt solid #b91c1c;
+    padding: 3mm 4mm; margin: 4mm 0; font-size: 9.6pt;
+  }
+  .callout b { color: #b91c1c; }
+  .small { font-size: 8.8pt; color: #64748b; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="eyebrow">Bahan Persiapan Sidang / Presentasi Proyek</div>
+  <h1>Tanya–Jawab<br/>Presentasi <em>FireGuard IoT</em></h1>
+  <div class="rule"></div>
+  <p class="sub">Kumpulan pertanyaan yang paling mungkin diajukan dosen beserta jawaban<br/>yang mengacu langsung pada kode aplikasi Android <code>com.fireguard.iot</code>.</p>
+  <div class="meta">
+    <b>Nama mahasiswa:</b> ______________________________<br/>
+    <b>NIM / Kelas:</b> ______________________________<br/>
+    <b>Mata kuliah:</b> ______________________________<br/>
+    <b>Versi aplikasi:</b> 1.4 (versionCode 5) · Java 17 · minSdk 24 / targetSdk 34<br/>
+    <b>Materi:</b> 82 pertanyaan dalam 9 bagian + lampiran teknis
+  </div>
+</div>
+
+<section class="first">
+  <h2 class="sec"><span class="no">i</span>Ringkasan Proyek dalam Satu Menit</h2>
+  <p class="lead">Baca bagian ini sebelum masuk ruang presentasi. Semua angka di sini bisa diverifikasi langsung di kode.</p>
+
+  <p><b>FireGuard IoT</b> adalah sistem deteksi dini kebakaran berbasis Internet of Things. Perangkat ESP32 membaca dua sensor — <b>MQ-2</b> (asap/gas) dan <b>KY-026</b> (api) — lalu menulis hasilnya ke Firebase Realtime Database pada node <code>/device</code>. Aplikasi Android native ini membaca node tersebut secara <i>real-time</i>, menampilkan dashboard pemantauan, dan menjalankan alarm full-screen bersuara ketika kondisi bahaya terjadi — termasuk saat aplikasi sedang ditutup atau HP terkunci.</p>
+
+  <table>
+    <tr><td class="k">Nama aplikasi</td><td>FireGuard IoT — <i>Sistem Pemantau Kebakaran</i></td></tr>
+    <tr><td class="k">Package / applicationId</td><td><code>com.fireguard.iot</code></td></tr>
+    <tr><td class="k">Bahasa &amp; platform</td><td>Java 17, Android native (AppCompat + Material Components), tanpa Kotlin, tanpa Flutter</td></tr>
+    <tr><td class="k">minSdk / targetSdk / compileSdk</td><td>24 (Android 7.0) / 34 (Android 14) / 34</td></tr>
+    <tr><td class="k">Versi rilis</td><td><code>versionCode 5</code>, <code>versionName "1.4"</code></td></tr>
+    <tr><td class="k">Sumber data</td><td>Firebase Realtime Database (BOM 34.19.0, hanya modul <code>firebase-database</code>)</td></tr>
+    <tr><td class="k">Jumlah kelas aplikasi</td><td>9 kelas (3 Activity, 1 Service, 1 BroadcastReceiver, 4 kelas bantu)</td></tr>
+    <tr><td class="k">Field data</td><td><code>sistem_aktif</code>, <code>kadar_asap</code>, <code>terdeteksi_api</code>, <code>status_bahaya</code>, <code>last_update</code></td></tr>
+    <tr><td class="k">Ambang asap</td><td>&gt; 2000 = BAHAYA · 1500–2000 = WASPADA · &lt; 1500 = NORMAL (skala ADC 0–4095)</td></tr>
+    <tr><td class="k">Ambang perangkat offline</td><td>20 detik tanpa data baru (dihitung dari <code>SystemClock.elapsedRealtime()</code>)</td></tr>
+  </table>
+
+  <div class="callout">
+    <b>Kalimat pembuka yang disarankan (30 detik):</b> “Proyek saya adalah sistem deteksi dini kebakaran berbasis IoT. Hardware ESP32 dengan sensor MQ-2 dan KY-026 mengirim data ke Firebase Realtime Database. Aplikasi Android yang saya bangun membaca data itu secara real-time, menampilkan kadar asap dan status sensor api, lalu menjalankan alarm full-screen bersuara sirine walaupun aplikasi sedang ditutup atau HP terkunci. Tantangan utamanya bukan menampilkan data, tapi memastikan alarm benar-benar berbunyi di latar belakang — itu sebabnya saya memakai foreground service, full-screen intent, dan satu halaman khusus untuk mengurus izin Android.”
+  </div>
+
+  <h3 style="font-size:12pt;margin:6mm 0 2mm;">Peta sembilan kelas aplikasi</h3>
+  <table class="kelas">
+    <thead><tr><th>Kelas</th><th>Peran</th><th>Poin yang sering ditanya</th></tr></thead>
+    <tbody>
+      <tr><td><code>MainActivity</code></td><td>Dashboard: status koneksi, status perangkat, kadar asap, sensor api, sakelar <code>sistem_aktif</code>, tombol uji alarm, tombol gear.</td><td>Kenapa ada <code>ticker</code> 1 detik? Kenapa <code>bindingSwitch</code>?</td></tr>
+      <tr><td><code>SettingsActivity</code></td><td>Halaman “Izin &amp; Pengaturan”: 6 baris izin yang membuka halaman Settings HP.</td><td>Kenapa <code>refreshRows()</code> di <code>onResume()</code>?</td></tr>
+      <tr><td><code>AlarmActivity</code></td><td>Layar darurat full-screen: sirine, getaran, penyebab alarm, tombol senyapkan dan nonaktifkan alat.</td><td>Kenapa bisa menyala saat HP terkunci?</td></tr>
+      <tr><td><code>FireMonitorService</code></td><td>Foreground service yang memantau <code>/device</code> di latar belakang dan memicu alarm.</td><td>Kenapa harus foreground service? Apa itu <code>dataSync</code>?</td></tr>
+      <tr><td><code>FireGuardReceiver</code></td><td>BroadcastReceiver yang menghidupkan service setelah reboot, update aplikasi, atau task ditutup.</td><td>Kenapa butuh <code>RECEIVE_BOOT_COMPLETED</code>?</td></tr>
+      <tr><td><code>FirebaseData</code></td><td>Singleton akses Firebase + konversi tipe aman (<code>toBoolean</code>, <code>toInt</code>, <code>toLong</code>).</td><td>Kenapa tidak ada Repository/ViewModel?</td></tr>
+      <tr><td><code>AlarmState</code></td><td>Status global <code>alarmVisible</code> dan <code>muted</code> agar alarm tidak diluncurkan berulang.</td><td>Kenapa statis? Apakah aman antar-thread?</td></tr>
+      <tr><td><code>SirenPlayer</code></td><td>Generator sirine dua nada 800–1400 Hz dengan <code>AudioTrack</code>.</td><td>Kenapa tidak pakai file MP3?</td></tr>
+      <tr><td><code>PermissionHelper</code></td><td>Pemeriksaan izin dan Intent ke halaman Settings Android/MIUI.</td><td>Kenapa ada penanganan khusus MIUI?</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2 class="sec"><span class="no">ii</span>Daftar Isi</h2>
+  <div class="toc">
+    <div class="row"><b>A</b><span class="t">Gambaran Umum Proyek</span><span class="c">pertanyaan 1–8</span></div>
+    <div class="row"><b>B</b><span class="t">Arsitektur &amp; Pilihan Teknologi</span><span class="c">9–18</span></div>
+    <div class="row"><b>C</b><span class="t">Firebase &amp; Model Data</span><span class="c">19–27</span></div>
+    <div class="row"><b>D</b><span class="t">Logika Monitoring, Ambang Batas &amp; Alarm</span><span class="c">28–40</span></div>
+    <div class="row"><b>E</b><span class="t">Android Platform: Service, Notifikasi, Izin</span><span class="c">41–52</span></div>
+    <div class="row"><b>F</b><span class="t">Keamanan, Privasi &amp; Etika</span><span class="c">53–59</span></div>
+    <div class="row"><b>G</b><span class="t">Pengujian &amp; Evaluasi</span><span class="c">60–67</span></div>
+    <div class="row"><b>H</b><span class="t">Keterbatasan &amp; Rencana Pengembangan</span><span class="c">68–74</span></div>
+    <div class="row"><b>I</b><span class="t">Pertanyaan Kritis &amp; Teknis Lanjutan</span><span class="c">75–82</span></div>
+    <div class="row"><b>—</b><span class="t">Lampiran: angka penting, urutan demo, dan jawaban kilat</span><span class="c">A–C</span></div>
+  </div>
+
+  <div class="callout" style="margin-top:8mm;">
+    <b>Cara memakai dokumen ini:</b> jawaban ditulis seperti cara kamu berbicara, bukan seperti buku teks. Bagian <b>I</b> dan <b>Lampiran C</b> adalah pengaman terakhir: kalau dosen menanyakan hal yang tidak kamu kuasai, jawab dengan pola “yang sudah saya tangani adalah …; yang belum adalah …; rencananya …”. Kejujuran tentang batasan justru menaikkan nilai, asalkan kamu tahu persis letak batasannya.
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="no">A</span>Gambaran Umum Proyek</h2>
+  <p class="lead">Pertanyaan pembuka. Dosen biasanya memakai bagian ini untuk mengukur apakah kamu benar-benar membangun sistemnya atau hanya menjalankan template.</p>
+
+  <div class="qa">
+    <div class="q"><span class="n">1.</span> Apa itu FireGuard IoT dan masalah apa yang diselesaikan?</div>
+    <div class="a">
+      <p>FireGuard IoT adalah sistem peringatan dini kebakaran untuk ruangan tertutup — misalnya dapur, gudang, atau kamar kos. Alat ESP32 membaca kadar asap dengan sensor MQ-2 dan keberadaan api dengan sensor KY-026, lalu mengirim kelima field data ke Firebase Realtime Database. Aplikasi Android ini berperan sebagai <i>alarm penerima</i>: memantau data itu terus-menerus dan membunyikan alarm keras di HP pengguna saat kondisi bahaya terdeteksi.</p>
+      <p>Masalah yang diselesaikan adalah keterlambatan mengetahui kebakaran ketika pengguna sedang tidak berada di dekat alat atau tidak melihat dashboard. Alarm biasa hanya berbunyi di lokasi alat; di sini alarm berbunyi di HP, bisa menembus layar kunci, dan tetap berjalan ketika aplikasi sudah ditutup.</p>
+      <span class="hint"><b>Kalau ditanya “kenapa tidak pakai alarm biasa saja?”</b> — Alarm konvensional tidak memberi tahu pengguna yang sedang di luar ruangan, dan tidak punya logika kontrol jarak jauh seperti menonaktifkan alat dari HP.</span>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">2.</span> Siapa pengguna sistem ini dan bagaimana alur pemakaiannya dari awal sampai alarm?</div>
+    <div class="a">
+      <p>Penggunanya pemilik ruangan atau penghuni rumah. Alurnya: (1) pengguna memasang alat dan menyalakannya, alat langsung menulis ke <code>/device</code>; (2) pengguna membuka aplikasi, muncul dialog pemandu izin satu kali, lalu mengatur izin notifikasi, full-screen intent, overlay, baterai, dan autostart; (3) dashboard menampilkan status TERHUBUNG, status perangkat ONLINE, kadar asap, dan status sensor api; (4) pengguna bisa mengaktifkan atau menonaktifkan sistem lewat sakelar; (5) bila asap melewati ambang dan <code>status_bahaya</code> dari alat bernilai true, aplikasi menampilkan layar alarm full-screen dengan sirine dan getaran; (6) pengguna menekan “Senyapkan HP saja” atau “Matikan alarm &amp; nonaktifkan alat”.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">3.</span> Sebutkan fitur utama aplikasi ini.</div>
+    <div class="a">
+      <ul>
+        <li><b>Dashboard real-time</b>: badge koneksi Firebase, status perangkat ONLINE/OFFLINE, nilai kadar asap 0–4095 dengan badge NORMAL/WASPADA/BAHAYA, status sensor api AMAN/TERDETEKSI.</li>
+        <li><b>Kontrol sistem</b>: sakelar <code>sistem_aktif</code> yang menulis langsung ke Firebase.</li>
+        <li><b>Alarm otomatis latar belakang</b>: foreground service yang memantau data walau aplikasi ditutup.</li>
+        <li><b>Layar darurat full-screen</b>: sirine 800–1400 Hz, getaran berpola, animasi pulsa, penyebab alarm, dan dua tombol aksi.</li>
+        <li><b>Uji alarm manual</b>: tombol “Uji Alarm &amp; Sirene” untuk demonstrasi tanpa kebakaran nyata.</li>
+        <li><b>Halaman Izin &amp; Pengaturan</b>: enam baris izin dengan status AKTIF/BELUM AKTIF/OTOMATIS/ATUR/BUKA yang membuka halaman Settings HP terkait.</li>
+        <li><b>Pemulihan otomatis</b>: service hidup lagi setelah reboot, update aplikasi, atau task di-swipe dari Recent Apps.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">4.</span> Bagian mana yang merupakan pekerjaanmu di aplikasi ini, dan bagian mana yang hardware?</div>
+    <div class="a">
+      <p>Repositori ini berisi <b>aplikasi Android</b>-nya saja — delapan kelas Java inti ditambah manifest, layout, dan konfigurasi Gradle. Sisi perangkat (firmware ESP32, pembacaan ADC MQ-2, kalibrasi sensor, pengiriman data) berada di luar repositori ini, tetapi <b>kontrak datanya</b> didefinisikan di aplikasi: lima field pada node <code>/device</code> (<code>sistem_aktif</code>, <code>kadar_asap</code>, <code>terdeteksi_api</code>, <code>status_bahaya</code>, <code>last_update</code>).</p>
+      <span class="hint"><b>Jawaban aman kalau ditanya detail firmware:</b> “Kontrak datanya saya yang menentukan — aplikasi membaca lima field itu. Detail rangkaian dan kalibrasi ADC ada di sisi alat; yang saya jamin di aplikasi adalah pembacaan yang tahan terhadap tipe data berbeda dan nilai di luar rentang.”</span>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">5.</span> Kenapa memilih Android native dengan Java, bukan Flutter, React Native, atau Kotlin?</div>
+    <div class="a">
+      <p>Karena kebutuhan inti proyek ini adalah <b>akses fitur sistem yang dalam</b>: foreground service, full-screen intent, membuka halaman Settings izin, AlarmManager, AudioTrack, dan Vibrator. Semua itu paling langsung dan paling stabil dipakai lewat Android SDK native. Framework lintas platform menambah lapisan abstraksi yang justru menyulitkan saat berhadapan dengan kebijakan OEM seperti MIUI.</p>
+      <p>Java dipilih karena itu bahasa yang saya kuasai dan seluruh contoh resmi Android memakainya; Kotlin sebenarnya lebih modern (null-safety, coroutines), dan saya akui proyek ini akan lebih rapi kalau ditulis dengan Kotlin. APK-nya juga kecil karena tidak membawa runtime tambahan.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">6.</span> Sebutkan spesifikasi teknis build-nya.</div>
+    <div class="a">
+      <p><code>compileSdk 34</code>, <code>buildToolsVersion 34.0.0</code>, <code>minSdk 24</code> (Android 7.0), <code>targetSdk 34</code> (Android 14), Java 17, <code>versionCode 5</code> dengan <code>versionName "1.4"</code>. Dependensi: AppCompat 1.7.0, Material Components 1.12.0, ConstraintLayout 2.1.4, CardView 1.0.0, dan Firebase BOM 34.19.0 hanya untuk modul <code>firebase-database</code>. Release build memakai <code>minifyEnabled false</code> dan <code>shrinkResources false</code>, serta signing dari <code>keystore.properties</code> yang tidak ikut masuk repositori.</p>
+      <span class="hint"><b>Nilai tambah:</b> menyebut <code>minSdk 24</code> dan <code>targetSdk 34</code> menunjukkan kamu paham konsekuensinya — full-screen intent baru diatur ketat sejak Android 14, sehingga aplikasi butuh penanganan khusus per versi.</span>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">7.</span> Apa yang membedakan aplikasi ini dari aplikasi alarm biasa di Play Store?</div>
+    <div class="a">
+      <p>Tiga hal. Pertama, <b>sumber alarm bukan waktu</b> melainkan kondisi fisik ruangan yang dikirim alat melalui Firebase, jadi alarm muncul karena ada asap atau api. Kedua, <b>ada jalur kontrol balik</b>: dari HP pengguna bisa menonaktifkan alat (<code>sistem_aktif=false</code>) sekaligus mereset status bahaya, bukan hanya menerima notifikasi. Ketiga, <b>aplikasi sengaja dirancang tahan terhadap kebijakan baterai Android</b> — ada halaman izin khusus, pemulihan service otomatis, dan alarm full-screen yang tetap muncul saat HP terkunci.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">8.</span> Apa yang terjadi kalau aplikasi ditutup pengguna, HP di-restart, atau internet mati?</div>
+    <div class="a">
+      <p><b>Aplikasi ditutup dari Recent Apps:</b> service tidak ikut mati karena <code>android:stopWithTask="false"</code>, dan <code>onTaskRemoved()</code> menjadwalkan <code>AlarmManager</code> 2 detik ke depan untuk mengirim broadcast <code>RESTART_MONITOR</code> agar service hidup lagi.</p>
+      <p><b>HP di-restart:</b> <code>FireGuardReceiver</code> menangkap <code>BOOT_COMPLETED</code>, <code>QUICKBOOT_POWERON</code>, dan <code>MY_PACKAGE_REPLACED</code>, lalu memanggil <code>startForegroundService()</code>. Ini hanya berjalan bila izin Autostart OEM mengizinkannya.</p>
+      <p><b>Internet mati:</b> tidak ada data baru, jadi setelah 20 detik status perangkat berubah menjadi OFFLINE dan badge koneksi menjadi TERPUTUS. Alarm tidak bisa dipicu karena tidak ada data bahaya yang masuk — ini keterbatasan nyata sistem berbasis cloud yang saya akui di bagian keterbatasan.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="no">B</span>Arsitektur &amp; Pilihan Teknologi</h2>
+  <p class="lead">Bagian yang paling sering digali dosen penguji rekayasa perangkat lunak. Siapkan diagram arsitektur saat menjawab.</p>
+
+  <div class="qa">
+    <div class="q"><span class="n">9.</span> Gambarkan arsitektur sistemnya secara keseluruhan.</div>
+    <div class="a">
+      <p>Ada tiga lapisan. <b>Lapisan perangkat</b>: ESP32 membaca MQ-2 (analog, 0–4095) dan KY-026 (digital), menentukan <code>status_bahaya</code>, lalu menulis ke node <code>/device</code>. <b>Lapisan cloud</b>: Firebase Realtime Database sebagai perantara tunggal — tidak ada server aplikasi sendiri. <b>Lapisan aplikasi Android</b>: tiga Activity untuk tampilan, satu foreground service untuk pemantauan latar belakang, satu BroadcastReceiver untuk pemulihan, dan kelas bantu (<code>FirebaseData</code>, <code>AlarmState</code>, <code>SirenPlayer</code>, <code>PermissionHelper</code>).</p>
+      <p>Semua komunikasi data melewati satu pintu: <code>FirebaseData.device()</code> mengembalikan <code>DatabaseReference</code> ke <code>/device</code>. Activity dan Service tidak pernah membuat instance Firebase sendiri.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">10.</span> Kenapa memakai Firebase Realtime Database, bukan MySQL atau REST API buatan sendiri?</div>
+    <div class="a">
+      <p>Karena kebutuhan sistem ini adalah <b>push data searah dengan latensi rendah ke banyak penerima</b>. Firebase Realtime Database memakai koneksi WebSocket persisten: begitu alat menulis, semua klien yang berlangganan langsung menerima <code>onDataChange</code> tanpa polling. Kalau memakai MySQL, saya harus menulis backend (PHP/Node), endpoint REST, autentikasi, lalu aplikasi tetap harus polling tiap satu-dua detik — boros baterai dan menambah delay.</p>
+      <p>Selain itu Firebase menyediakan <code>/.info/connected</code> yang langsung memberi tahu status koneksi, dan SDK-nya menangani cache serta reconnecting otomatis. Untuk skala satu alat dan satu pengguna, ini pilihan paling efisien dari sisi waktu pengembangan.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">11.</span> Untuk IoT biasanya dipakai MQTT. Kenapa kamu tidak memakai MQTT?</div>
+    <div class="a">
+      <p>MQTT memang lebih ringan dan lebih tepat untuk perangkat dengan bandwidth sangat terbatas, tapi ia butuh <b>broker</b> yang harus di-hosting dan dirawat, plus aplikasi Android butuh library MQTT tambahan. Firebase sudah menyediakan broker terkelola berbasis WebSocket beserta penyimpanan data terakhir. Untuk prototipe satu perangkat, keuntungan MQTT (overhead tiap paket lebih kecil) tidak sebanding dengan biaya operasional broker.</p>
+      <p>Saya bisa jelaskan kapan MQTT akan lebih tepat: jika jumlah perangkat sudah puluhan dan pengiriman data tiap detik, atau jika ingin komunikasi dua arah dengan QoS yang terjamin (QoS 1/2) tanpa ketergantungan vendor.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">12.</span> Apakah aplikasi ini punya backend sendiri?</div>
+    <div class="a">
+      <p>Tidak. Ini arsitektur <i>serverless</i> dari sisi pengembang: aplikasi bicara langsung ke Firebase Realtime Database. Konsekuensinya, logika bisnis yang biasanya di server — validasi nilai, penentuan status bahaya, sampai penulisan perintah — ikut pindah ke aplikasi atau ke firmware. Di aplikasi, logika itu terlihat pada <code>renderDashboard()</code> (klasifikasi asap) dan <code>disableDeviceAndStop()</code> (penulisan dua field sekaligus dengan <code>updateChildren</code>).</p>
+      <span class="hint"><b>Kalau ditanya “apa kekurangannya?”</b> — aturan keamanan jadi bergantung penuh pada Firebase Rules, dan tidak ada tempat netral untuk audit log. Itu saya sebut di bagian keterbatasan.</span>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">13.</span> Pola arsitektur apa yang kamu pakai? Apakah memakai MVVM?</div>
+    <div class="a">
+      <p>Jujur, tidak. Aplikasi ini memakai pola <b>Activity-centric</b> yang mendekati MVC sederhana: Activity berperan sebagai View sekaligus Controller, dan state disimpan sebagai field biasa di Activity atau Service — misalnya <code>systemActive</code>, <code>smokeValue</code>, <code>flameDetected</code>, <code>lastDataElapsed</code> di <code>MainActivity</code>. Tidak ada ViewModel, LiveData, Repository, UseCase, atau dependency injection.</p>
+      <p>Untuk aplikasi tiga layar ini, pola tersebut masih terkendali dan mudah dibaca. Kalau proyeknya tumbuh (login, riwayat, banyak ruangan), saya akan migrasi ke MVVM dengan ViewModel + StateFlow agar state selamat dari rotasi layar dan logika tidak menumpuk di Activity.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">14.</span> Kenapa tidak memakai database lokal seperti Room atau SQLite?</div>
+    <div class="a">
+      <p>Karena sumber kebenaran data ada di Firebase dan aplikasi hanya butuh nilai <i>terkini</i>, bukan riwayat. Data sensor yang sudah lewat tidak punya nilai untuk alarm — yang penting adalah kondisi sekarang. Menyimpan riwayat lokal tanpa fitur yang memakainya hanya menambah kompleksitas dan ukuran aplikasi.</p>
+      <p>Firebase SDK sendiri sudah menyimpan cache lokal di disk (<i>disk persistence</i>), jadi saat koneksi putus aplikasi masih bisa menampilkan data terakhir. Kalau nanti ada fitur grafik tren atau laporan harian, baru Room masuk akal — dan itu saya sebut sebagai rencana pengembangan.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">15.</span> Jelaskan struktur kelas dan tanggung jawab masing-masing.</div>
+    <div class="a">
+      <p>Ada tiga kelompok. <b>Presentation</b>: <code>MainActivity</code> (dashboard), <code>SettingsActivity</code> (izin), <code>AlarmActivity</code> (layar darurat). <b>Latar belakang</b>: <code>FireMonitorService</code> (foreground service pemantau) dan <code>FireGuardReceiver</code> (pemulihan service). <b>Bantu</b>: <code>FirebaseData</code> (akses data), <code>AlarmState</code> (status alarm global), <code>SirenPlayer</code> (audio), <code>PermissionHelper</code> (izin dan Intent Settings). Di dalam <code>SettingsActivity</code> ada dua kelas bersarang: <code>Row</code> dan interface <code>StateProvider</code>.</p>
+      <p>Pemisahan ini sengaja: kelas bantu tidak bergantung pada Activity, sehingga bisa dipakai ulang oleh service maupun layar alarm.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">16.</span> Bagaimana perjalanan data dari sensor sampai muncul di layar?</div>
+    <div class="a">
+      <p>MQ-2 dan KY-026 → ESP32 membaca ADC dan pin digital → ESP32 menulis lima field ke <code>/device</code> → Firebase meneruskan perubahan ke klien yang berlangganan → <code>ValueEventListener.onDataChange()</code> di <code>MainActivity</code> menerima <code>DataSnapshot</code> → nilai dikonversi dengan <code>FirebaseData.toBoolean()</code>/<code>toInt()</code> dan di-clamp 0–4095 → <code>renderDashboard()</code> mengubah teks, warna, badge, dan progress bar. Proses yang sama berjalan di <code>FireMonitorService</code>, hanya saja hasilnya memicu alarm, bukan tampilan.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">17.</span> Kenapa akses Firebase dipusatkan di satu kelas <code>FirebaseData</code>?</div>
+    <div class="a">
+      <p>Supaya URL database, path <code>/device</code>, dan aturan konversi tipe hanya ada di satu tempat. Kalau besok path berubah dari <code>device</code> ke <code>devices/rumah1</code>, saya cukup mengubah konstanta <code>DEVICE_PATH</code>. Konversi juga penting: data dari ESP32 bisa berupa boolean, angka 0/1, atau string <code>"true"</code> tergantung firmware, dan <code>toBoolean()</code> menangani ketiganya sehingga aplikasi tidak crash.</p>
+      <p>Kelasnya juga punya fallback: <code>get()</code> mencoba <code>FirebaseDatabase.getInstance()</code>, dan bila konfigurasi default belum siap ia memakai <code>getInstance(DATABASE_URL)</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">18.</span> Apa fungsi <code>AlarmState</code> dan kenapa memakai variabel statis?</div>
+    <div class="a">
+      <p><code>AlarmState</code> menyimpan dua status global: <code>alarmVisible</code> (layar alarm sedang tampil) dan <code>muted</code> (pengguna sudah menyenyapkan HP). Fungsinya mencegah alarm diluncurkan berulang-ulang ketika Firebase mengirim banyak perubahan data dalam waktu singkat.</p>
+      <p>Variabel dibuat statis karena <code>FireMonitorService</code> dan <code>AlarmActivity</code> berjalan di komponen berbeda dan tidak berbagi instance; status ini harus terlihat oleh keduanya. Aksesnya dibungkus <code>synchronized (LOCK)</code> agar aman bila dipanggil dari thread berbeda. Alternatif yang lebih rapi adalah menyimpannya di <code>SharedPreferences</code> atau Singleton dengan lifecycle jelas, tetapi untuk dua boolean, solusi ini cukup dan mudah dibaca.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="no">C</span>Firebase &amp; Model Data</h2>
+  <p class="lead">Siapkan tab Firebase Console saat menjawab bagian ini. Dosen sering meminta kamu menunjukkan isi node <code>/device</code> secara langsung.</p>
+
+  <div class="qa">
+    <div class="q"><span class="n">19.</span> Jelaskan struktur data pada node <code>/device</code>.</div>
+    <div class="a">
+      <table style="margin-top:1mm;">
+        <thead><tr><th>Field</th><th>Tipe</th><th>Arah</th><th>Arti</th></tr></thead>
+        <tbody>
+          <tr><td><code>sistem_aktif</code></td><td>boolean</td><td>baca &amp; tulis</td><td>Sakelar siaga. Ditulis aplikasi (sakelar dashboard dan tombol nonaktifkan), dibaca service sebagai syarat alarm.</td></tr>
+          <tr><td><code>kadar_asap</code></td><td>number 0–4095</td><td>baca</td><td>Nilai ADC sensor MQ-2. Di-clamp saat dibaca agar UI tidak rusak.</td></tr>
+          <tr><td><code>terdeteksi_api</code></td><td>boolean</td><td>baca</td><td>Status sensor api KY-026.</td></tr>
+          <tr><td><code>status_bahaya</code></td><td>boolean</td><td>baca &amp; tulis</td><td>Penentu utama alarm. Ditulis alat; direset aplikasi saat pengguna menonaktifkan alat.</td></tr>
+          <tr><td><code>last_update</code></td><td>number (detik)</td><td>tidak dipakai</td><td>Ditulis alat, tetapi <b>tidak dibaca</b> aplikasi sejak versi 1.2.</td></tr>
+        </tbody>
+      </table>
+      <p>Strukturnya datar (flat), tanpa kelas entity atau POJO. Aplikasi membaca field satu per satu lewat <code>snapshot.child("kadar_asap").getValue()</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">20.</span> Siapa yang menulis field mana? Apakah ada konflik penulisan?</div>
+    <div class="a">
+      <p>Alat menulis <code>kadar_asap</code>, <code>terdeteksi_api</code>, <code>status_bahaya</code>, dan <code>last_update</code>. Aplikasi menulis dua field: <code>sistem_aktif</code> (dari sakelar dashboard) dan, saat tombol “Matikan alarm &amp; nonaktifkan alat” ditekan, keduanya sekaligus — <code>sistem_aktif=false</code> dan <code>status_bahaya=false</code> — lewat <code>updateChildren()</code> agar satu permintaan.</p>
+      <p>Konflik bisa terjadi bila alat menulis <code>status_bahaya=true</code> pada detik yang sama saat pengguna menekan tombol nonaktifkan: Firebase memakai <i>last write wins</i> per field, jadi alarm bisa muncul kembali. Ini keterbatasan yang saya sadari; solusi yang lebih benar adalah memindahkan keputusan ke satu pihak, misalnya alat berhenti mengirim bahaya ketika <code>sistem_aktif=false</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">21.</span> Apa bedanya <code>addValueEventListener</code> dan <code>addListenerForSingleValueEvent</code>? Kenapa kamu memilih yang pertama?</div>
+    <div class="a">
+      <p><code>addValueEventListener</code> berlangganan terus-menerus: setiap perubahan di node akan memanggil <code>onDataChange()</code> sampai listener dilepas. <code>addListenerForSingleValueEvent</code> hanya membaca sekali lalu selesai.</p>
+      <p>Saya memakai yang berlangganan karena inti aplikasi ini adalah pemantauan berkelanjutan — data harus muncul tanpa pengguna menekan refresh. Kalau memakai baca-sekali, saya harus membuat timer polling yang lebih boros dan menambah delay.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">22.</span> Kapan listener dilepas dan kenapa itu penting?</div>
+    <div class="a">
+      <p>Listener dilepas di <code>onDestroy()</code>: <code>MainActivity</code> melepas <code>deviceListener</code> dan <code>connectionListener</code>, <code>AlarmActivity</code> dan <code>FireMonitorService</code> melepas listener masing-masing dengan <code>removeEventListener()</code>.</p>
+      <p>Tanpa itu, listener menyimpan referensi ke Activity yang sudah hancur sehingga terjadi <i>memory leak</i>, callback tetap berjalan ke objek mati, dan Firebase tetap mengirim data yang tidak dipakai — boros baterai dan kuota. Ini salah satu hal yang paling sering ditanya saat dosen melihat kode Activity dengan listener.</p>
+      <span class="hint"><b>Sebutkan juga:</b> ticker 1 detik di <code>MainActivity</code> dihentikan di <code>onStop()</code> dengan <code>ticker.removeCallbacks(tick)</code>, lalu dijalankan lagi di <code>onStart()</code>.</span>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">23.</span> Bagaimana aplikasi menangani data yang tipenya tidak konsisten dari alat?</div>
+    <div class="a">
+      <p>Lewat tiga metode konversi di <code>FirebaseData</code>. <code>toBoolean()</code> menerima <code>Boolean</code>, <code>Number</code> (0 = false), dan <code>String</code> (<code>"true"</code> mengabaikan kapital). <code>toInt()</code> dan <code>toLong()</code> menerima <code>Number</code> atau <code>String</code> angka, dan mengembalikan 0 bila gagal di-<i>parse</i>.</p>
+      <p>Nilai asap juga dijaga: <code>Math.max(0, Math.min(4095, FirebaseData.toInt(...)))</code>. Jadi kalau firmware mengirim 9999 atau −5, tampilan tetap valid. Alasannya, ADC ESP32 12-bit hanya 0–4095, dan angka galeri di luar itu pasti kesalahan data, bukan kondisi fisik.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">24.</span> Apa itu <code>/.info/connected</code> dan bagaimana kamu memakainya?</div>
+    <div class="a">
+      <p><code>/.info/connected</code> adalah path khusus Firebase yang nilainya selalu boolean: <code>true</code> bila klien sedang terhubung ke server, <code>false</code> bila terputus. Saya mendaftarkan <code>connectionListener</code> di <code>MainActivity</code> dan memanggil <code>setConnectionState()</code> untuk mengubah badge TERHUBUNG/TERPUTUS beserta warnanya.</p>
+      <p>Penting dibedakan dari status perangkat: badge koneksi menunjukkan koneksi <b>HP ke Firebase</b>, sedangkan status ONLINE/OFFLINE menunjukkan <b>apakah alat masih mengirim data</b>. Dua hal berbeda yang sering tertukar.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">25.</span> Kenapa <code>last_update</code> tidak dipakai? Lalu bagaimana status ONLINE ditentukan?</div>
+    <div class="a">
+      <p>Karena jam alat tidak bisa dipercaya. Firmware memakai <code>millis()</code> — hitungan sejak alat menyala — dan nilai itu belum tentu sinkron dengan waktu server, apalagi setelah NTP gagal. Kalau aplikasi membandingkan <code>last_update</code> dengan jam HP, hasilnya bisa salah: alat yang baru menyala dianggap offline berjam-jam.</p>
+      <p>Solusinya, aplikasi mencatat <b>kapan data terakhir diterima HP</b>: <code>lastDataElapsed = SystemClock.elapsedRealtime()</code>. Ticker tiap 1 detik menghitung selisihnya; bila ≤ 20.000 ms maka ONLINE, lebih dari itu OFFLINE. <code>elapsedRealtime()</code> dipakai karena tidak terpengaruh perubahan jam pengguna.</p>
+      <span class="hint"><b>Pertanyaan lanjutan:</b> “Kenapa 20 detik?” — karena alat mengirim tiap ±2–5 detik; 20 detik memberi toleransi beberapa paket hilang tanpa membuat status berkedip.</span>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">26.</span> Bagaimana aturan keamanan database-nya? Apakah aman?</div>
+    <div class="a">
+      <p>Untuk prototipe, aturan node <code>/device</code> dibuka untuk baca dan tulis (<code>.read: true</code>, <code>.write: true</code>) supaya ESP32 bisa menulis tanpa autentikasi. Ini <b>tidak aman untuk produksi</b>: siapa pun yang mengetahui URL database bisa membaca data dan menulis perintah palsu.</p>
+      <p>Perbaikan yang saya rencanakan: aktifkan Firebase Authentication (anonymous untuk alat, email/Google untuk pengguna), lalu batasi rules — misalnya hanya user terdaftar yang boleh menulis <code>sistem_aktif</code> dan <code>status_bahaya</code>, sementara field sensor hanya boleh ditulis UID perangkat. Saya memilih menyelesaikannya setelah fitur inti stabil, dan saya akui ini celah terbesar versi 1.4.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">27.</span> Kalau dua HP memasang aplikasi ini dan memantau alat yang sama, apa yang terjadi?</div>
+    <div class="a">
+      <p>Keduanya akan menerima data yang sama dan sama-sama bisa menampilkan alarm, karena tidak ada konsep sesi atau kepemilikan. Yang perlu diperhatikan: <code>AlarmState</code> bersifat <b>per aplikasi di satu HP</b>, bukan global. Jadi bila HP A menekan “Senyapkan”, HP B tetap berbunyi — ini perilaku yang wajar untuk alarm, karena setiap pengguna punya kendali atas HP-nya sendiri.</p>
+      <p>Kalau yang ditekan “Matikan alarm &amp; nonaktifkan alat”, baru efeknya global: <code>sistem_aktif=false</code> dan <code>status_bahaya=false</code> membuat HP B ikut berhenti karena listener-nya membaca perubahan itu.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="no">D</span>Logika Monitoring, Ambang Batas &amp; Alarm</h2>
+  <p class="lead">Bagian inti nilai proyek. Di sinilah dosen menguji apakah keputusan teknisnya punya alasan, bukan sekadar angka yang dikarang.</p>
+
+  <div class="qa">
+    <div class="q"><span class="n">28.</span> Darimana angka ambang 1500 dan 2000 untuk kadar asap? Apa dasarnya?</div>
+    <div class="a">
+      <p>Dasarnya adalah <b>pengukuran langsung di ruangan uji</b>, bukan angka bulat asal pilih. Sensor MQ-2 dibaca ADC 12-bit sehingga rentangnya 0–4095. Saya mencatat nilai saat kondisi normal (udara bersih, termasuk asap dapur ringan) dan saat ada sumber asap yang jelas. Nilai normal bertahan di bawah ±1200; asap tebal mendorong nilai melewati 2000.</p>
+      <p>Dari situ saya menetapkan tiga zona: di bawah 1500 NORMAL, 1500–2000 WASPADA (indikasi awal, pengguna diberi peringatan visual), dan di atas 2000 BAHAYA. Ambang ini bisa dan sebaiknya dikalibrasi ulang per ruangan, karena MQ-2 sangat dipengaruhi kelembapan, suhu, dan lama pemanasan sensor.</p>
+      <span class="hint"><b>Kalau ditekan “kok tidak pakai ppm?”</b> — MQ-2 mengeluarkan tegangan analog; konversi ke ppm butuh kurva kalibrasi dan nilai beban resistor (RL) serta Rs/R0 dari datasheet. Untuk prototipe, nilai ADC mentah dengan tiga zona lebih jujur daripada ppm yang terlihat ilmiah tapi belum terkalibrasi.</span>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">29.</span> Kenapa nilai asap di-clamp 0–4095?</div>
+    <div class="a">
+      <p>Karena itu batas fisik ADC 12-bit ESP32. Kalau data rusak (misalnya 70000 karena kesalahan firmware atau noise), <code>ProgressBar</code> akan dipaksa ke nilai maksimumnya dan badge bisa salah klasifikasi. Dengan <code>Math.max(0, Math.min(4095, nilai))</code>, aplikasi selalu menampilkan angka yang masuk akal dan tidak melempar nilai aneh ke UI.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">30.</span> Jelaskan alur alarm otomatis dari service sampai layar muncul.</div>
+    <div class="a">
+      <ol>
+        <li><code>FireMonitorService.onCreate()</code> membuat channel notifikasi, menjalankan <code>startForeground()</code> tipe <code>dataSync</code>, lalu <code>attachListener()</code> ke <code>/device</code>.</li>
+        <li><code>onDataChange()</code> membaca <code>sistem_aktif</code>, <code>status_bahaya</code>, <code>kadar_asap</code>, <code>terdeteksi_api</code>.</li>
+        <li>Bila <code>sistem_aktif</code> atau <code>status_bahaya</code> bernilai false → <code>AlarmState.reset()</code>, notifikasi alarm dibatalkan, selesai.</li>
+        <li>Bila alarm sudah tampil atau sudah disenyapkan → berhenti (mencegah alarm ganda).</li>
+        <li>Bila belum 15 detik sejak alarm terakhir → berhenti (jeda anti-spam).</li>
+        <li><code>launchAlarm()</code>: buat notifikasi prioritas maksimum di channel alarm dengan <code>setFullScreenIntent(pendingIntent, true)</code>, lalu tetap mencoba <code>startActivity()</code>.</li>
+        <li><code>AlarmActivity.onCreate()</code>: set <code>AlarmState.alarmVisible=true</code>, atur perilaku layar kunci, nyalakan <code>SirenPlayer</code> dan vibrator, pasang listener untuk memperbarui penyebab alarm.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">31.</span> Kenapa ada jeda 15 detik (<code>lastAlarmLaunch</code>)?</div>
+    <div class="a">
+      <p>Karena Firebase bisa memanggil <code>onDataChange()</code> berkali-kali untuk perubahan kecil, dan beberapa kondisi bisa memicu ulang alarm saat layar baru ditutup. Tanpa jeda, pengguna bisa terjebak dalam siklus alarm yang muncul terus-menerus dalam hitungan detik.</p>
+      <p>Angka 15 detik dipilih agar lebih panjang dari waktu pengguna membaca layar dan menekan tombol, tetapi masih cukup cepat untuk mengulang peringatan bila bahaya benar-benar berlanjut.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">32.</span> Bagaimana kamu mencegah alarm muncul dua kali bersamaan?</div>
+    <div class="a">
+      <p>Dengan <code>AlarmState</code>. Sebelum meluncurkan alarm, service memeriksa <code>isAlarmVisible()</code> dan <code>isMuted()</code>. <code>AlarmActivity</code> menandai dirinya terlihat di awal <code>onCreate()</code> dan mengembalikannya ke false di <code>onDestroy()</code>. Kombinasi ini menutup dua celah: perubahan data beruntun dalam satu detik, dan pembukaan ulang saat layar alarm masih di belakang layar kunci.</p>
+      <p>Selain itu <code>AlarmActivity</code> memakai <code>launchMode="singleTask"</code> dengan <code>taskAffinity</code> terpisah, sehingga sistem tidak menumpuk banyak instance layar alarm.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">33.</span> Apa bedanya tombol “Senyapkan HP saja” dan “Matikan alarm &amp; nonaktifkan alat”?</div>
+    <div class="a">
+      <p><b>Senyapkan HP saja</b> hanya berlaku lokal: <code>AlarmState.setMuted(true)</code>, sirine dan getaran dihentikan, notifikasi alarm dibatalkan, tombol berubah menjadi “HP DISENYAPKAN” dan dinonaktifkan. Firebase tidak disentuh, jadi alat tetap mendeteksi bahaya dan HP lain tetap berbunyi.</p>
+      <p><b>Matikan alarm &amp; nonaktifkan alat</b> bersifat global: menghentikan suara, membatalkan notifikasi, lalu menulis <code>sistem_aktif=false</code> dan <code>status_bahaya=false</code> ke Firebase. Setelah itu <code>AlarmState.reset()</code> dan Activity ditutup. Ini dipakai ketika kondisi sudah benar-benar ditangani.</p>
+      <span class="hint"><b>Kenapa dua tombol?</b> Karena “saya sudah dengar alarmnya” dan “situasinya sudah aman” adalah dua keputusan berbeda. Menghapus salah satunya akan memaksa pengguna memilih yang salah.</span>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">34.</span> Kenapa tombol back diperlakukan sebagai “senyapkan”?</div>
+    <div class="a">
+      <p>Supaya pengguna tidak terjebak. Layar alarm muncul tiba-tiba, bahkan saat HP terkunci, dan pengguna panik akan mencari cara keluar — biasanya tombol back. Kalau back hanya menutup layar tanpa mematikan suara, sirine berhenti di layar tapi status alarm tidak jelas dan service bisa meluncurkannya lagi beberapa detik kemudian.</p>
+      <p>Di <code>onBackPressed()</code>, bila belum disenyapkan, aplikasi memanggil <code>btnSilence.performClick()</code> lebih dulu, baru <code>super.onBackPressed()</code>. Jadi back selalu setara dengan “senyapkan HP saja”, bukan mematikan alat.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">35.</span> Kenapa <code>AlarmActivity</code> bisa menutup sendiri?</div>
+    <div class="a">
+      <p>Di <code>attachRealtimeDetails()</code>, setiap perubahan data memeriksa <code>status_bahaya</code> dan <code>sistem_aktif</code>. Bila <code>!testMode</code> dan salah satunya menjadi false, Activity memanggil <code>finish()</code>. Ini mencegah layar bahaya “nyangkut” padahal kondisi sudah normal — misalnya karena pengguna mematikan alat dari HP lain atau asap sudah hilang dan alat mengirim <code>status_bahaya=false</code>.</p>
+      <p>Pada mode uji (<code>testMode=true</code>), perilaku ini dimatikan supaya layar demo tidak tiba-tiba hilang saat presentasi karena data Firebase tidak berubah.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">36.</span> Bagaimana mode uji alarm bekerja?</div>
+    <div class="a">
+      <p>Tombol “Uji Alarm &amp; Sirene” memanggil <code>ensureAlarmPermissions()</code> dulu — memeriksa izin notifikasi, full-screen intent, dan overlay, lalu mengarahkan pengguna ke Settings bila kurang. Setelah itu aplikasi membuka <code>AlarmActivity</code> dengan tiga extra: <code>EXTRA_TEST=true</code>, <code>EXTRA_SMOKE</code> (nilai asap terkini, atau 2450 bila masih 0), dan <code>EXTRA_FLAME=true</code>.</p>
+      <p>Dengan begitu layar darurat bisa didemonstrasikan kapan saja tanpa menyalakan sumber asap, dan angka yang ditampilkan tetap realistis (2450 masuk kategori BAHAYA).</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">37.</span> Kenapa sirine dibuat dengan <code>AudioTrack</code>, bukan file MP3?</div>
+    <div class="a">
+      <p>Tiga alasan. Pertama, <b>tanpa aset</b>: tidak ada file audio yang harus dibundel, sehingga APK tetap kecil dan tidak ada urusan lisensi suara. Kedua, <b>bisa di-loop mulus</b>: fase dihitung kontinu, jadi tidak ada bunyi “klik” di sambungan seperti yang sering terjadi pada file pendek yang di-loop. Ketiga, <b>parameter mudah diubah</b>: frekuensi, durasi, dan bentuk gelombang hanya konstanta di kode.</p>
+      <p>Caranya: <code>buildSirenBuffer()</code> menghasilkan PCM 16-bit mono 44.1 kHz selama 2 detik dengan frekuensi menyapu 800–1400 Hz, lalu <code>AudioTrack</code> mode <code>STATIC</code> memutarnya dengan <code>setLoopPoints(0, panjang, -1)</code> sehingga berulang tanpa henti. Saya tambahkan sedikit harmonisa ketiga dan <i>soft clipping</i> <code>tanh</code> agar terdengar lebih mendesak tanpa distorsi digital kasar.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">38.</span> Kenapa volume paksa maksimum? Apa dampaknya?</div>
+    <div class="a">
+      <p><code>forceAlarmVolume()</code> menyetel volume <code>STREAM_ALARM</code> ke nilai maksimum perangkat. Tujuannya, alarm tidak boleh tidak terdengar hanya karena pengguna mengecilkan volume media atau HP dalam mode senyap. Stream alarm memang dirancang Android untuk peringatan yang menembus mode senyap.</p>
+      <p>Dampaknya, volume alarm pengguna ikut berubah dan tidak dikembalikan setelah alarm selesai. Ini trade-off yang saya terima karena keselamatan lebih penting, tetapi sebaiknya ditingkatkan menjadi “simpan volume lama, kembalikan setelah alarm berhenti” — dan saya sebut sebagai perbaikan berikutnya.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">39.</span> Bagaimana pola getarannya diatur?</div>
+    <div class="a">
+      <p>Memakai <code>VibrationEffect.createWaveform(pattern, 0)</code> dengan pola <code>{0, 700, 250, 700, 250, 1200, 400}</code> dan <i>repeat index</i> 0, artinya berulang tanpa henti. Angka-angka itu bergantian antara jeda dan durasi getar dalam milidetik, sehingga menghasilkan pola “pendek–pendek–panjang” yang berbeda dari notifikasi biasa.</p>
+      <p>Untuk Android 8 ke bawah dipakai <code>vibrator.vibrate(pattern, 0)</code> yang merupakan API lama. Getaran dihentikan dengan <code>vibrator.cancel()</code> di <code>stopAlarmFeedback()</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">40.</span> Bagaimana kamu memastikan tampilan dashboard tetap akurat tanpa terus-menerus menarik data?</div>
+    <div class="a">
+      <p>Dua mekanisme dipisahkan. <b>Data</b> datang lewat listener Firebase — hanya saat ada perubahan, jadi tidak ada polling. <b>Waktu</b> ditangani ticker <code>Handler</code> 1 detik yang hanya memanggil <code>updateDeviceStatusLine()</code>; ticker ini tidak menyentuh Firebase sama sekali, hanya menghitung selisih <code>SystemClock.elapsedRealtime()</code>.</p>
+      <p>Pemisahan ini penting: status ONLINE harus berubah sendiri setelah 20 detik tanpa data, dan itu tidak bisa diharapkan dari listener karena justru tidak ada data yang masuk.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="no">E</span>Android Platform: Service, Notifikasi &amp; Izin</h2>
+  <p class="lead">Bagian yang membedakan proyek ini dari tugas CRUD biasa. Kalau kamu hafal bagian ini, nilai presentasimu naik.</p>
+
+  <div class="qa">
+    <div class="q"><span class="n">41.</span> Apa itu foreground service dan kenapa kamu harus memakainya?</div>
+    <div class="a">
+      <p>Foreground service adalah service yang berjalan lama dan <b>selalu menampilkan notifikasi persisten</b>, sehingga pengguna sadar aplikasi bekerja di latar belakang. Android membatasinya lebih longgar: proses tidak mudah dimatikan saat memori sempit atau layar mati.</p>
+      <p>Saya membutuhkannya karena inti aplikasi adalah pemantauan terus-menerus. Kalau memakai service biasa atau hanya listener di Activity, alarm akan berhenti begitu layar dimatikan atau aplikasi ditinggalkan. Di <code>FireMonitorService.onCreate()</code> saya memanggil <code>startForeground()</code> dengan notifikasi channel <code>fireguard_monitor</code> berprioritas rendah (ID 2001) supaya tidak mengganggu.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">42.</span> Apa arti <code>foregroundServiceType="dataSync"</code> dan apa konsekuensinya di Android 14?</div>
+    <div class="a">
+      <p>Sejak Android 10, setiap foreground service harus menyatakan jenisnya, dan sejak Android 14 jenisnya wajib dideklarasikan di manifest <b>beserta izinnya</b>. Saya memakai <code>dataSync</code> karena pekerjaannya menyinkronkan data dari sumber eksternal, dengan izin <code>FOREGROUND_SERVICE_DATA_SYNC</code>.</p>
+      <p>Konsekuensinya, <code>startForeground()</code> dipanggil dengan parameter tipe: <code>startForeground(id, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)</code> pada API 29+. Saya juga membungkusnya dalam <code>try/catch</code> karena OEM tertentu bisa melempar <code>ForegroundServiceStartNotAllowedException</code>.</p>
+      <span class="hint"><b>Kalau ditanya “kenapa bukan jenis lain?”</b> — jenis <code>mediaPlayback</code> atau <code>location</code> tidak sesuai peruntukan, dan menyalahgunakan tipe bisa ditolak saat review Play Store.</span>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">43.</span> Apa arti <code>START_STICKY</code> pada <code>onStartCommand()</code>?</div>
+    <div class="a">
+      <p>Itu flag yang memberi tahu sistem: kalau proses service ini dimatikan karena memori, hidupkan lagi dan panggil <code>onStartCommand()</code> dengan intent <code>null</code>. Artinya Android ikut menjaga service tetap hidup.</p>
+      <p>Karena aplikasi saya tidak bergantung pada isi intent saat service dimulai ulang (semua inisialisasi ada di <code>onCreate()</code>), <code>START_STICKY</code> aman dipakai. Bila butuh memproses intent tertentu saat restart, pilihannya <code>START_REDELIVER_INTENT</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">44.</span> Bagaimana service bisa hidup lagi setelah task ditutup atau HP reboot?</div>
+    <div class="a">
+      <p>Dua jalur. <b>Task ditutup</b>: service memakai <code>stopWithTask="false"</code> sehingga tidak ikut mati, dan sebagai jaring pengaman <code>onTaskRemoved()</code> menjadwalkan <code>AlarmManager</code> 2 detik ke depan dengan <code>PendingIntent</code> broadcast ke <code>FireGuardReceiver</code>. <b>Reboot atau update</b>: receiver yang sama menangkap <code>BOOT_COMPLETED</code>, <code>QUICKBOOT_POWERON</code>, dan <code>MY_PACKAGE_REPLACED</code> lalu memanggil <code>startForegroundService()</code>.</p>
+      <p>Semua pemanggilan dibungkus <code>try/catch</code> dan dipilih berdasarkan versi: <code>startForegroundService()</code> untuk API 26+, <code>startService()</code> untuk di bawahnya.</p>
+      <span class="hint"><b>Sebutkan jujurnya:</b> di MIUI/HyperOS dan beberapa OEM lain, autostart tetap harus diizinkan pengguna — kode saja tidak cukup. Itu sebabnya ada halaman izin.</span>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">45.</span> Kenapa memakai <code>AlarmManager</code> + 2 detik, bukan langsung memanggil <code>startService()</code> di <code>onTaskRemoved()</code>?</div>
+    <div class="a">
+      <p>Karena pada saat <code>onTaskRemoved()</code> dipanggil, proses aplikasi sedang dalam kondisi akan dimatikan. Memanggil <code>startService()</code> langsung dari sana rawan gagal atau langsung dibunuh lagi oleh sistem. Menjadwalkan <code>AlarmManager</code> memberi jeda agar proses lama selesai, lalu sistem membangunkan aplikasi lewat broadcast — pola yang lebih andal di OEM yang agresif mematikan aplikasi.</p>
+      <p>Saya sadar <code>set()</code> bersifat <i>inexact</i>: dalam kondisi Doze alarm bisa tertunda beberapa menit. Untuk kondisi darurat, <code>setExactAndAllowWhileIdle()</code> lebih tepat — dan itu masuk daftar perbaikan.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">46.</span> Apa itu full-screen intent dan apa syaratnya?</div>
+    <div class="a">
+      <p>Full-screen intent adalah mekanisme notifikasi yang boleh <b>menampilkan Activity memenuhi layar</b> — bahkan saat HP terkunci atau aplikasi lain sedang dipakai. Ini mekanisme resmi Android untuk alarm dan panggilan masuk. Tanpa itu, notifikasi hanya muncul sebagai banner kecil di layar kunci.</p>
+      <p>Syaratnya: izin <code>USE_FULL_SCREEN_INTENT</code> di manifest, channel notifikasi berprioritas tinggi (<code>IMPORTANCE_HIGH</code>) — di proyek ini channel <code>fireguard_alarm</code> — dan pada Android 14+ pengguna harus memberi izin khusus lewat Settings. Saya memanggil <code>setFullScreenIntent(pendingIntent, true)</code> pada builder notifikasi alarm, lalu tetap mencoba <code>startActivity()</code> sebagai jalur kedua.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">47.</span> Kenapa butuh izin <code>SYSTEM_ALERT_WINDOW</code> (overlay)?</div>
+    <div class="a">
+      <p>Karena di sebagian perangkat, terutama MIUI/HyperOS, Activity yang diluncurkan dari latar belakang diblokir kecuali aplikasi punya izin “tampil di atas aplikasi lain”. Izin ini juga yang membuat layar alarm bisa muncul saat aplikasi lain sedang terbuka. Saya memeriksanya lewat <code>Settings.canDrawOverlays(context)</code> dan membuka halaman pengaturannya lewat <code>ACTION_MANAGE_OVERLAY_PERMISSION</code>.</p>
+      <p>Izin ini terasa berat, jadi saya tidak memintanya diam-diam: status izin ditampilkan di halaman Izin &amp; Pengaturan, lengkap dengan penjelasan singkat pada tiap baris.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">48.</span> Kenapa perlu menonaktifkan optimasi baterai? Apa hubungannya dengan Doze?</div>
+    <div class="a">
+      <p>Sejak Android 6, sistem masuk mode <b>Doze</b> saat layar mati dan HP diam: jaringan ditunda, alarm ditahan, dan background service dibatasi. Untuk aplikasi pemantau keselamatan, keterlambatan beberapa menit bisa fatal. Dengan meminta pengecualian optimasi baterai (<code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code>), sistem memberi kelonggaran jaringan dan alarm.</p>
+      <p>Statusnya diperiksa lewat <code>PowerManager.isIgnoringBatteryOptimizations()</code> dan ditampilkan sebagai salah satu dari empat izin wajib pada ringkasan halaman Settings.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">49.</span> Kenapa ada penanganan khusus MIUI/HyperOS?</div>
+    <div class="a">
+      <p>Karena OEM memodifikasi Android. MIUI punya manajemen autostart sendiri yang mematikan aplikasi latar belakang setelah layar mati atau HP di-restart, meskipun izin Android standar sudah diberikan. <code>PermissionHelper.isMiui()</code> mendeteksi lewat <code>Build.BRAND</code> dan <code>Build.MANUFACTURER</code> (xiaomi, redmi, poco).</p>
+      <p><code>openAutostartSettings()</code> mencoba empat komponen <code>com.miui.securitycenter</code> secara berurutan — <code>AutoStartManagementActivity</code>, <code>PowerSettings</code>, <code>PermissionsEditorActivity</code>, <code>AppPermissionsEditorActivity</code> — dan bila semuanya gagal, jatuh ke halaman Info Aplikasi. Pendekatan berlapis ini perlu karena nama activity internal MIUI berbeda antar versi.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">50.</span> Jelaskan lifecycle Activity yang kamu pakai dan apa yang dilakukan di tiap tahap.</div>
+    <div class="a">
+      <p><b>MainActivity</b> — <code>onCreate()</code>: bind view, pasang sakelar, tombol uji, tombol gear, listener Firebase, render awal. <code>onStart()</code>: jalankan <code>FireMonitorService</code> dan mulai ticker 1 detik. <code>onResume()</code>: perbarui warna ikon gear sesuai status izin, tampilkan onboarding sekali, minta izin notifikasi. <code>onStop()</code>: hentikan ticker. <code>onDestroy()</code>: hentikan ticker dan lepas kedua listener.</p>
+      <p><b>SettingsActivity</b> — <code>onCreate()</code> membangun enam baris, <code>onResume()</code> memanggil <code>refreshRows()</code> supaya status izin diperbarui setelah pengguna kembali dari Settings HP. <b>AlarmActivity</b> — semua sumberdaya dibuka di <code>onCreate()</code> dan ditutup di <code>onDestroy()</code>.</p>
+      <span class="hint"><b>Nilai plus:</b> menyebut alasan <code>onResume()</code> dipakai untuk refresh izin — karena pengguna keluar-masuk Settings, dan Activity tidak dibuat ulang saat kembali.</span>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">51.</span> Kenapa semua layar dikunci portrait, dan kenapa <code>AlarmActivity</code> punya pengaturan task khusus?</div>
+    <div class="a">
+      <p>Portrait dikunci agar tata letak dashboard yang padat tidak perlu dua varian layout dan tidak ada state yang hilang saat rotasi — konsekuensi lain dari tidak memakai ViewModel. <code>AlarmActivity</code> memakai <code>launchMode="singleTask"</code>, <code>taskAffinity="com.fireguard.iot.alarm"</code>, dan <code>excludeFromRecents="true"</code>: satu instance saja, tidak menumpuk di task utama, dan tidak mengotori Recent Apps. Ini penting karena layar alarm bisa dipanggil berkali-kali dari latar belakang.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">52.</span> Bagaimana caranya layar alarm muncul saat HP terkunci?</div>
+    <div class="a">
+      <p>Tiga lapis. <b>Manifest</b>: <code>android:showWhenLocked="true"</code> dan <code>android:turnScreenOn="true"</code> pada Activity. <b>Kode</b>: untuk API 27+ dipanggil <code>setShowWhenLocked(true)</code>, <code>setTurnScreenOn(true)</code>, dan <code>KeyguardManager.requestDismissKeyguard()</code>; untuk versi lama dipakai flag <code>FLAG_SHOW_WHEN_LOCKED</code> dan <code>FLAG_TURN_SCREEN_ON</code>. Ditambah <code>FLAG_KEEP_SCREEN_ON</code> agar layar tidak mati saat alarm tampil. <b>Notifikasi</b>: full-screen intent sebagai jalur cadangan bila <code>startActivity()</code> diblokir.</p>
+      <span class="hint"><b>Kalau ditanya soal bug keamanan:</b> <code>FLAG_DISMISS_KEYGUARD</code> hanya membuka keyguard sederhana (swipe), bukan PIN/pola — jadi aplikasi tidak bisa membobol kunci layar pengguna.</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="no">F</span>Keamanan, Privasi &amp; Etika</h2>
+  <p class="lead">Dosen sering menanyakan ini untuk melihat kesadaranmu terhadap risiko, bukan untuk mencari kesalahan.</p>
+
+  <div class="qa">
+    <div class="q"><span class="n">53.</span> Bagaimana keamanan data sensor dan perintah kontrolnya?</div>
+    <div class="a">
+      <p>Pada versi 1.4, keamanannya masih <b>lemah dan saya akui</b>: node <code>/device</code> dapat dibaca dan ditulis tanpa autentikasi agar alat mudah dihubungkan. Tidak ada token, tidak ada enkripsi tingkat aplikasi. Yang sudah ada hanyalah enkripsi transport dari Firebase (HTTPS/WSS) dan isolasi lewat URL database yang tidak dipublikasikan.</p>
+      <p>Rencana perbaikan bertingkat: (1) Firebase Authentication, (2) rules berbasis UID dan field, (3) validasi nilai di rules (misalnya <code>kadar_asap</code> wajib angka 0–4095), (4) App Check untuk memastikan hanya aplikasi resmi yang bisa mengakses.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">54.</span> Apakah aplikasi menyimpan data pribadi pengguna?</div>
+    <div class="a">
+      <p>Tidak ada nama, email, lokasi, maupun nomor telepon. Data yang disimpan hanya nilai sensor dan status alat di Firebase, plus satu preferensi lokal di <code>SharedPreferences</code> bernama <code>fireguard_prefs</code> yang isinya satu boolean: <code>permission_onboarding_shown</code> penanda dialog izin sudah pernah tampil. Tidak ada analytics, tidak ada iklan, tidak ada pelacakan.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">55.</span> Bagaimana kalau URL database bocor?</div>
+    <div class="a">
+      <p>Selama rules masih terbuka, siapa pun bisa membaca data sensor dan menulis <code>sistem_aktif</code> atau <code>status_bahaya</code> — termasuk memicu alarm palsu. Karena itu membuka rules hanya boleh untuk prototipe di lingkungan terbatas, dan sesudah sidang saya akan mengaktifkan autentikasi sebelum alat dipakai di rumah sungguhan.</p>
+      <p>Catatan penting: URL database sebenarnya tidak rahasia — URL selalu ada di <code>google-services.json</code> yang ikut di dalam APK. Yang melindungi data adalah <b>rules</b>, bukan kerahasiaan URL. Ini poin yang biasanya membuat dosen mengangguk.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">56.</span> Bagaimana mencegah orang lain memicu alarm palsu?</div>
+    <div class="a">
+      <p>Saat ini belum bisa dicegah sepenuhnya karena belum ada autentikasi. Yang sudah ada adalah <b>pengaman operasional</b>: <code>status_bahaya</code> harus true <b>dan</b> <code>sistem_aktif</code> harus true agar alarm muncul, serta ada jeda 15 detik antar peluncuran. Jadi penulisan iseng satu field belum tentu menghasilkan alarm berulang.</p>
+      <p>Perbaikan yang benar tetap di sisi rules: hanya UID perangkat yang boleh menulis <code>status_bahaya</code>, dan hanya UID pengguna pemilik yang boleh menulis <code>sistem_aktif</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">57.</span> Bukankah izin yang diminta berlebihan (overlay, baterai, full-screen)?</div>
+    <div class="a">
+      <p>Kalau dilihat sekilas memang berat, tetapi semuanya punya alasan yang bisa dijelaskan satu per satu: notifikasi untuk alarm, full-screen intent untuk menampilkan layar darurat, overlay karena OEM memblokir peluncuran Activity dari latar belakang, dan pengecualian baterai agar pemantauan tidak dihentikan Doze. Tidak ada izin lokasi, kamera, kontak, atau mikrofon.</p>
+      <p>Yang saya jaga secara etis: aplikasi tidak meminta izin di latar belakang tanpa penjelasan. Ada dialog pengantar sekali di awal, halaman Izin &amp; Pengaturan dengan deskripsi tiap baris, dan ringkasan “x dari y izin wajib sudah aktif”.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">58.</span> Apakah aplikasi tetap berguna tanpa internet?</div>
+    <div class="a">
+      <p>Terbatas. Data terakhir masih bisa tampil karena Firebase SDK menyimpan cache lokal, tetapi tidak ada pembaruan dan alarm tidak bisa dipicu karena tidak ada data bahaya baru yang masuk. Setelah 20 detik status perangkat berubah OFFLINE dan badge koneksi TERPUTUS, jadi pengguna tahu sistem sedang tidak terlindungi.</p>
+      <p>Ini kelemahan mendasar arsitektur cloud. Solusi jangka panjang: komunikasi lokal (Bluetooth/BLE atau WiFi langsung ke ESP32) sebagai jalur cadangan saat internet mati.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">59.</span> Apa pertimbangan etis dari aplikasi alarm kebakaran buatan sendiri?</div>
+    <div class="a">
+      <p>Aplikasi ini adalah <b>alat bantu peringatan dini, bukan pengganti sistem keselamatan bersertifikat</b> seperti detektor asap berstandar. Saya harus jujur soal ini agar pengguna tidak menaruh kepercayaan berlebih. Faktor yang memengaruhi keandalan: kualitas sensor MQ-2 yang murah dan perlu pemanasan, ketergantungan pada internet, serta kebijakan OEM yang bisa mematikan aplikasi.</p>
+      <p>Karena itu saya menuliskan keterbatasan ini secara eksplisit, dan aplikasi tidak pernah menyatakan “aman” — hanya menampilkan status pembacaan sensor saat itu.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="no">G</span>Pengujian &amp; Evaluasi</h2>
+  <p class="lead">Bagian yang paling sering membuat mahasiswa gugup. Aturan amannya: sebutkan apa yang benar-benar kamu uji, dan jangan mengaku menguji hal yang belum pernah kamu jalankan.</p>
+
+  <div class="qa">
+    <div class="q"><span class="n">60.</span> Bagaimana kamu menguji alarm tanpa membakar sesuatu?</div>
+    <div class="a">
+      <p>Tiga cara, dari yang paling aman. <b>Uji UI dan audio</b>: tombol “Uji Alarm &amp; Sirene” mengirim <code>EXTRA_TEST=true</code> sehingga layar darurat, sirine, getaran, dan animasi bisa diperiksa tanpa data bahaya. <b>Uji jalur data</b>: menulis manual ke Firebase Console — <code>kadar_asap</code> dinaikkan ke 2500 dan <code>status_bahaya</code> dijadikan true — lalu memastikan dashboard berubah badge dan alarm otomatis muncul. <b>Uji sensor</b>: sumber asap terkendali seperti lilin yang baru dipadamkan atau asap korek, dengan jarak bertahap, sambil mencatat nilai ADC.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">61.</span> Bagaimana kamu menguji skenario aplikasi ditutup, HP dikunci, dan HP di-restart?</div>
+    <div class="a">
+      <p>Saya menyiapkan daftar uji manual dengan hasil yang diharapkan:</p>
+      <ul>
+        <li>App di latar belakang (Home) lalu data bahaya dikirim → alarm harus muncul.</li>
+        <li>App di-swipe dari Recent Apps lalu data bahaya dikirim → service harus hidup lagi (broadcast <code>RESTART_MONITOR</code>) dan alarm muncul.</li>
+        <li>HP dikunci lalu data bahaya dikirim → layar alarm menutupi layar kunci.</li>
+        <li>HP di-restart → notifikasi pemantauan muncul kembali tanpa membuka aplikasi.</li>
+        <li>Izin notifikasi dicabut → aplikasi tidak crash, hanya gagal menampilkan alarm (ditangkap <code>SecurityException</code>).</li>
+      </ul>
+      <p>Yang saya catat bukan hanya “berhasil/gagal”, tetapi juga <b>waktu</b> dari data dikirim sampai alarm muncul.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">62.</span> Parameter apa saja yang kamu ukur dan bagaimana hasilnya?</div>
+    <div class="a">
+      <p>Yang saya ukur: (1) latensi data dari penulisan di Firebase sampai tampilan berubah di HP, (2) jeda sampai layar alarm muncul, (3) waktu deteksi status OFFLINE setelah alat berhenti mengirim, (4) nilai ADC pada kondisi normal dan kondisi berasap.</p>
+      <p>Secara desain, angka yang bisa saya jamin dari kode: status OFFLINE muncul paling cepat 20 detik setelah data terakhir, ticker memperbarui status tiap 1 detik, dan alarm tidak akan diluncurkan ulang dalam 15 detik. Untuk latensi jaringan, hasilnya bergantung kualitas koneksi dan tidak bisa saya klaim sebagai angka tetap.</p>
+      <span class="hint"><b>Tips menjawab:</b> kalau kamu tidak mencatat angka pastinya, katakan “saya mengamati kisaran sekian detik pada jaringan sekolah” — jangan mengarang angka presisi yang tidak ada catatannya.</span>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">63.</span> Kenapa pengujian di perangkat Xiaomi/Redmi terasa berbeda dari emulator?</div>
+    <div class="a">
+      <p>Karena emulator tidak meniru kebijakan OEM. Di MIUI/HyperOS, aplikasi latar belakang dimatikan lebih agresif, autostart harus diizinkan manual, dan peluncuran Activity dari latar belakang bisa diblokir tanpa izin overlay. Di beberapa perangkat, notifikasi full-screen intent juga butuh izin tambahan pada Android 14.</p>
+      <p>Karena itu pengujian yang saya anggap sah adalah pengujian di HP fisik, bukan hanya emulator. Di emulator saya hanya menguji logika tampilan dan alur data.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">64.</span> Kasus tepi apa yang sudah ditangani dan mana yang belum?</div>
+    <div class="a">
+      <p><b>Sudah</b>: data bertipe tidak konsisten, nilai ADC di luar rentang, listener dilepas saat Activity hancur, izin dicabut (dibungkus <code>try/catch</code>), layar alarm tidak menumpuk (<code>singleTask</code>), alarm berulang dicegah (<code>AlarmState</code> + jeda), service mati setelah task ditutup, request izin tidak diulang terus (<code>permissionRequested</code>).</p>
+      <p><b>Belum</b>: konflik tulis antara alat dan aplikasi, penanganan saat waktu HP diubah ekstrem, rotasi layar (dikunci portrait), multi-perangkat/multi-ruangan, dan antrean perintah saat offline (perintah tulis sekarang langsung gagal dengan Toast).</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">65.</span> Kenapa tidak ada unit test otomatis?</div>
+    <div class="a">
+      <p>Karena hampir seluruh nilai proyek ini berada di interaksi dengan sistem Android dan layanan eksternal: listener Firebase, foreground service, full-screen intent, halaman izin OEM. Semua itu sulit diuji dengan unit test biasa dan lebih jujur diuji manual di perangkat.</p>
+      <p>Yang seharusnya bisa diuji otomatis dan belum saya tulis adalah logika murni: klasifikasi asap (&gt;2000, 1500–2000, sisanya), clamp 0–4095, dan konversi tipe di <code>FirebaseData</code>. Itu tiga target test JUnit pertama saya, dan saya akui kelalaiannya.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">66.</span> Bagaimana kamu memastikan tidak ada memory leak dari listener dan ticker?</div>
+    <div class="a">
+      <p>Secara kode: setiap listener yang didaftarkan selalu punya pasangan <code>removeEventListener()</code> di <code>onDestroy()</code> — <code>MainActivity</code> dua listener, <code>AlarmActivity</code> satu, <code>FireMonitorService</code> satu. Ticker dihentikan di <code>onStop()</code> dan <code>onDestroy()</code>.</p>
+      <p>Secara pengujian: saya membuka-tutup aplikasi berulang kali sambil memantau Logcat untuk memastikan tidak ada callback yang mengenai Activity yang sudah hancur, dan memeriksa bahwa notifikasi pemantauan hanya satu (ID tetap 2001), bukan menumpuk.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">67.</span> Bagaimana konsumsi baterai aplikasi ini? Apakah boros?</div>
+    <div class="a">
+      <p>Beban utamanya bukan polling, karena tidak ada polling: listener Firebase hanya aktif saat ada perubahan data. Yang tetap berjalan adalah foreground service dengan koneksi WebSocket dan ticker 1 detik yang hanya menghitung waktu di memori.</p>
+      <p>Yang paling memengaruhi baterai justru kebijakan pengecualian optimasi baterai — konsekuensi yang harus diterima agar alarm tidak tertunda. Untuk menguranginya, ticker bisa diperpanjang ke 2–3 detik tanpa mengurangi ketepatan, karena ambang offline 20 detik masih jauh.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="no">H</span>Keterbatasan &amp; Rencana Pengembangan</h2>
+  <p class="lead">Jangan defensif saat bagian ini ditanya. Jawaban yang mengakui batasan dengan rencana konkret dinilai lebih tinggi daripada klaim sempurna.</p>
+
+  <div class="qa">
+    <div class="q"><span class="n">68.</span> Apa kelemahan terbesar proyek ini?</div>
+    <div class="a">
+      <p>Kelemahan terbesar bukan pada tampilan, melainkan pada <b>keandalan jalur alarm</b>: sistem bergantung penuh pada internet dan pada izin OEM yang tidak bisa dipaksa dari kode. Bila internet mati atau pengguna tidak mengizinkan autostart, aplikasi tidak bisa berbuat apa-apa selain menampilkan status OFFLINE.</p>
+      <p>Kelemahan kedua, <b>keamanan data</b>: belum ada autentikasi dan rules masih terbuka. Keduanya sudah saya identifikasi dengan jelas dan menjadi prioritas perbaikan.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">69.</span> Kalau diberi waktu satu minggu, apa tiga perbaikan prioritasmu?</div>
+    <div class="a">
+      <ol>
+        <li><b>Keamanan</b>: Firebase Authentication + rules per field, plus App Check. Ini menutup celah terbesar.</li>
+        <li><b>Keandalan alarm</b>: ganti <code>alarmManager.set()</code> menjadi <code>setExactAndAllowWhileIdle()</code>, tambahkan WorkManager sebagai jaring pengaman, dan uji di dua perangkat berbeda merek.</li>
+        <li><b>Kualitas kode</b>: migrasi state ke ViewModel + StateFlow, pindahkan logika klasifikasi asap ke kelas terpisah yang bisa di-unit-test, dan aktifkan ViewBinding agar <code>findViewById</code> tidak lagi bertebaran.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">70.</span> Bagaimana caranya menambahkan login dan banyak pengguna?</div>
+    <div class="a">
+      <p>Gunakan Firebase Authentication (email atau Google Sign-In), lalu ubah struktur data menjadi <code>/users/{uid}/devices/{deviceId}</code> dan <code>/devices/{deviceId}</code>. Rules kemudian bisa menyatakan bahwa pengguna hanya boleh membaca perangkat yang terdaftar pada UID-nya. Di aplikasi: tambahkan layar login, simpan sesi lewat <code>FirebaseAuth.getCurrentUser()</code>, dan ganti <code>FirebaseData.device()</code> menjadi <code>FirebaseData.device(deviceId)</code> agar tidak lagi hard-code satu node <code>/device</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">71.</span> Bagaimana menambahkan riwayat/log kejadian kebakaran?</div>
+    <div class="a">
+      <p>Tambahkan node <code>/log</code> dengan push key (<code>child().push()</code>) setiap kali transisi bahaya terjadi — dari false ke true dan sebaliknya. Simpan waktu server (<code>ServerValue.TIMESTAMP</code>), nilai asap, status api, dan sumber pemicu. Di aplikasi, tambahkan layar riwayat dengan <code>limitToLast(50)</code> agar tidak menarik seluruh data. Untuk kebutuhan laporan yang lebih kaya, data ini juga bisa diekspor ke BigQuery.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">72.</span> Bisakah alarm diteruskan ke WhatsApp atau Telegram?</div>
+    <div class="a">
+      <p>Bisa, tetapi jangan dari aplikasi langsung — token bot tidak boleh disimpan di APK karena bisa dibongkar. Jalur yang benar: Firebase Cloud Functions memicu webhook saat <code>status_bahaya</code> menjadi true, lalu function itu mengirim pesan lewat Bot API Telegram atau WhatsApp Business API. Alternatif tanpa server: aplikasi mengirim notifikasi lokal (sudah ada) dan pengguna menambahkan widget atau automation pihak ketiga.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">73.</span> Bagaimana kalau ingin tetap berfungsi saat internet mati?</div>
+    <div class="a">
+      <p>Perlu jalur komunikasi lokal. Paling praktis: ESP32 juga membuka server HTTP/BLE, dan aplikasi mencoba koneksi lokal lebih dulu; bila berhasil, data dibaca langsung tanpa Firebase. Pendekatan lain, ESP32 dan HP berada di WiFi yang sama dan aplikasi memakai WebSocket ke alamat IP alat. Firebase tetap dipakai untuk pemantauan jarak jauh dan penyimpanan.</p>
+      <p>Konsekuensinya, aplikasi butuh lapisan abstraksi sumber data (<i>repository</i>) yang saat ini belum ada — inilah alasan arsitektur seperti MVVM+Repository akan berguna untuk versi berikutnya.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">74.</span> Bagaimana meningkatkan akurasi deteksi dan mengurangi alarm palsu?</div>
+    <div class="a">
+      <p>Empat langkah. <b>Satu</b>, pemanasan sensor: MQ-2 butuh beberapa menit stabil, jadi 30–60 detik pertama sebaiknya diabaikan. <b>Dua</b>, rata-rata bergerak (moving average) 5–10 sampel agar lonjakan satu data tidak memicu alarm. <b>Tiga</b>, syarat ganda: alarm naik bila asap tinggi <i>dan</i> (api terdeteksi <i>atau</i> kenaikan asap bertahan beberapa detik). <b>Empat</b>, kalibrasi R0 per alat di udara bersih, lalu simpan nilai baseline di Firebase agar ambang bisa disesuaikan per ruangan.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="no">I</span>Pertanyaan Kritis &amp; Teknis Lanjutan</h2>
+  <p class="lead">Pertanyaan “jebakan” untuk melihat kedalaman pemahaman. Tidak perlu sempurna — yang penting tahu batas kemampuanmu sendiri.</p>
+
+  <div class="qa">
+    <div class="q"><span class="n">75.</span> Apa yang terjadi kalau Firebase lambat atau memanggil <code>onCancelled</code>?</div>
+    <div class="a">
+      <p>Di <code>MainActivity</code>, <code>onCancelled</code> pada listener data memanggil <code>setConnectionState(false)</code> sehingga badge berubah menjadi TERPUTUS. Pada listener <code>/.info/connected</code>, hasilnya sama. Status perangkat tidak langsung berubah OFFLINE — itu menunggu ambang 20 detik karena tidak ada data baru, yang justru perilaku yang benar.</p>
+      <p>Di <code>AlarmActivity</code>, <code>onCancelled</code> sengaja tidak melakukan apa pun: layar alarm tetap tampil dan sirine tetap berbunyi. Prinsipnya, kegagalan membaca data tidak boleh mematikan peringatan yang sudah aktif — keselamatan lebih dulu.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">76.</span> Ticker 1 detik di main thread — apakah itu berisiko ANR?</div>
+    <div class="a">
+      <p>Tidak, karena isinya sangat ringan: hanya mengurangkan dua <code>long</code> dan mengubah teks satu TextView. Tidak ada I/O, tidak ada akses jaringan, tidak ada parsing. ANR terjadi bila main thread tertahan lebih dari ±5 detik; di sini bebannya mikro-detik.</p>
+      <p>Yang lebih penting adalah siklus hidupnya: ticker dihentikan di <code>onStop()</code> sehingga tidak ada callback ke Activity yang tidak terlihat, dan dijalankan lagi di <code>onStart()</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">77.</span> Kenapa memakai <code>Math.tanh()</code> pada pembuatan gelombang sirine?</div>
+    <div class="a">
+      <p>Itu <i>soft clipping</i>. Saya mencampur nada dasar dengan harmonisa ketiga (0.72 dan 0.28) dan memperkuatnya 1.15 kali agar terdengar lebih keras dan mendesak. Tanpa pembatas, hasilnya bisa melewati batas amplitudo dan menimbulkan distorsi keras (ngeres) saat diubah ke <code>short</code>. <code>tanh</code> membatasi puncak secara halus, sehingga sinyal tetap di bawah batas tanpa mengubah bentuk gelombang di area normal.</p>
+      <p>Faktor 0.92 dipakai agar ada ruang kepala (headroom), mencegah <i>clipping</i> saat perangkat menaikkan gain.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">78.</span> Kenapa <code>minifyEnabled false</code>? Bukankah APK jadi lebih besar?</div>
+    <div class="a">
+      <p>Karena proyek ini belum punya aturan ProGuard/R8 yang teruji untuk Firebase dan Material Components, dan saya lebih memilih memastikan build release tidak rusak saat demonstrasi. Untuk prototipe, ukuran tambahan beberapa ratus kilobyte tidak signifikan.</p>
+      <p>Untuk rilis publik, seharusnya <code>minifyEnabled true</code> dengan aturan keep yang benar — Firebase sudah menyediakan consumer rules, jadi risikonya sesungguhnya kecil. Saya akui ini keputusan pragmatis, bukan keputusan terbaik.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">79.</span> Kenapa tidak memakai ViewBinding padahal sudah tersedia di Android Studio?</div>
+    <div class="a">
+      <p>Karena proyek dikerjakan dengan pola <code>findViewById</code> sejak awal, dan <code>buildFeatures.viewBinding false</code> membuat semua referensi view terlihat eksplisit di <code>bindViews()</code> sehingga mudah dilacak saat presentasi. Kelemahannya nyata: tidak ada pemeriksaan tipe saat kompilasi dan rawan <code>NullPointerException</code> bila ID berubah.</p>
+      <p>Untuk versi berikutnya, ViewBinding hanya perlu diaktifkan satu baris di Gradle lalu mengganti <code>findViewById</code> dengan <code>binding.namaView</code>. Itu perbaikan murah dengan manfaat besar.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">80.</span> Apa itu <code>FLAG_IMMUTABLE</code> pada PendingIntent dan kenapa wajib?</div>
+    <div class="a">
+      <p>Sejak Android 12 (API 31), setiap <code>PendingIntent</code> wajib menyatakan apakah isinya boleh diubah pihak lain. <code>FLAG_IMMUTABLE</code> berarti tidak boleh — hanya aplikasi pembuat yang menentukan isi intent. Ini menutup celah keamanan di mana aplikasi lain bisa mengubah target atau extra dari PendingIntent milik kita.</p>
+      <p>Di proyek ini ketiga PendingIntent (notifikasi pemantauan, notifikasi alarm, dan broadcast restart) memakai <code>FLAG_IMMUTABLE</code> bersama <code>FLAG_UPDATE_CURRENT</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">81.</span> Bagaimana aplikasi menangani perbedaan versi Android dari API 24 sampai 34?</div>
+    <div class="a">
+      <p>Dengan pemeriksaan <code>Build.VERSION.SDK_INT</code> di setiap titik yang berubah perilaku: <code>startForegroundService()</code> vs <code>startService()</code> (API 26), pembuatan <code>NotificationChannel</code> (API 26), <code>startForeground()</code> dengan tipe <code>dataSync</code> (API 29), izin <code>POST_NOTIFICATIONS</code> (API 33), izin full-screen intent (API 34), <code>setShowWhenLocked()</code> (API 27), <code>VibrationEffect</code> (API 26), dan <code>Settings.canDrawOverlays()</code> (API 23).</p>
+      <p>Setiap cabang punya jalur fallback, jadi aplikasi tetap berjalan di HP lama tanpa crash — hanya fitur tertentu yang otomatis dianggap tersedia (misalnya full-screen intent di bawah Android 14 ditandai OTOMATIS di halaman izin).</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="n">82.</span> Kalau dosen minta demo langsung, apa urutan demo yang aman?</div>
+    <div class="a">
+      <ol>
+        <li><b>Buka halaman Izin &amp; Pengaturan dulu</b> dan pastikan semua baris berstatus AKTIF. Ini mencegah alarm gagal muncul di depan dosen.</li>
+        <li><b>Tunjukkan dashboard</b>: badge TERHUBUNG, status ONLINE, nilai asap, status sensor api.</li>
+        <li><b>Tunjukkan kontrol</b>: matikan sakelar → tulis <code>sistem_aktif=false</code>; tunjukkan di Firebase Console bahwa nilainya berubah.</li>
+        <li><b>Demo alarm</b>: tekan “Uji Alarm &amp; Sirene” → layar darurat, sirine, getaran. Tunjukkan tombol “Senyapkan” lalu “Matikan &amp; nonaktifkan alat”.</li>
+        <li><b>Demo latar belakang</b>: tekan Home, lalu dari Firebase Console set <code>status_bahaya=true</code> dan <code>sistem_aktif=true</code> → alarm muncul sendiri.</li>
+        <li><b>Demo offline</b>: matikan alat atau hentikan pengiriman data → setelah 20 detik status berubah OFFLINE.</li>
+      </ol>
+      <span class="hint"><b>Persiapan wajib:</b> HP dalam kondisi baterai cukup, internet stabil, aplikasi sudah pernah dijalankan (agar izin tersimpan), dan volume alarm tidak nol. Siapkan juga screenshot cadangan bila jaringan ruangan bermasalah.</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="no">L1</span>Lampiran A — Angka &amp; Konstanta Penting</h2>
+  <p class="lead">Hafal tabel ini. Pertanyaan “berapa ambangnya?” atau “ID notifikasinya berapa?” hampir selalu muncul dan jawaban cepat menaikkan kredibilitas.</p>
+  <table>
+    <thead><tr><th>Item</th><th>Nilai</th><th>Letak di kode</th></tr></thead>
+    <tbody>
+      <tr><td>Ambang asap BAHAYA</td><td>&gt; 2000</td><td><code>MainActivity.renderDashboard()</code></td></tr>
+      <tr><td>Ambang asap WASPADA</td><td>1500–2000</td><td><code>MainActivity.renderDashboard()</code></td></tr>
+      <tr><td>Batas nilai ADC</td><td>0–4095 (clamp)</td><td><code>onDataChange()</code></td></tr>
+      <tr><td>Ambang perangkat OFFLINE</td><td>20.000 ms</td><td><code>updateDeviceStatusLine()</code></td></tr>
+      <tr><td>Jeda alarm minimal</td><td>15.000 ms</td><td><code>FireMonitorService.onDataChange()</code></td></tr>
+      <tr><td>Jadwal restart service</td><td>+2.000 ms</td><td><code>onTaskRemoved()</code></td></tr>
+      <tr><td>ID notifikasi pemantauan</td><td>2001 (channel <code>fireguard_monitor</code>, IMPORTANCE_LOW)</td><td><code>FireMonitorService</code></td></tr>
+      <tr><td>ID notifikasi alarm</td><td>2002 (channel <code>fireguard_alarm</code>, IMPORTANCE_HIGH)</td><td><code>FireMonitorService</code> / <code>AlarmActivity</code></td></tr>
+      <tr><td>Kode permintaan izin notifikasi</td><td>1201 (<code>MainActivity</code>), 2101 (<code>SettingsActivity</code>)</td><td>konstanta masing-masing kelas</td></tr>
+      <tr><td>Preferensi onboarding</td><td><code>fireguard_prefs</code> / <code>permission_onboarding_shown</code></td><td><code>MainActivity</code></td></tr>
+      <tr><td>Action broadcast restart</td><td><code>com.fireguard.iot.action.RESTART_MONITOR</code></td><td><code>FireGuardReceiver</code></td></tr>
+      <tr><td>Nilai asap default uji</td><td>2450 (bila data masih 0)</td><td><code>setupTestAlarmButton()</code></td></tr>
+      <tr><td>Sirine</td><td>44.100 Hz, mono, PCM 16-bit, 2 detik, 800–1400 Hz</td><td><code>SirenPlayer</code></td></tr>
+      <tr><td>Pola getar</td><td><code>{0, 700, 250, 700, 250, 1200, 400}</code> berulang</td><td><code>AlarmActivity.startAlarmFeedback()</code></td></tr>
+      <tr><td>URL database</td><td><code>https://fireguard-iot-16c42-default-rtdb.asia-southeast1.firebasedatabase.app</code></td><td><code>FirebaseData.DATABASE_URL</code></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2 class="sec"><span class="no">L2</span>Lampiran B — Jawaban Kilat untuk Pertanyaan Kilat</h2>
+  <p class="lead">Satu-dua kalimat. Pakai saat dosen menembak cepat dan kamu butuh waktu berpikir.</p>
+  <table>
+    <thead><tr><th style="width:52mm;">Pertanyaan</th><th>Jawaban singkat</th></tr></thead>
+    <tbody>
+      <tr><td>Aplikasinya untuk apa?</td><td>Penerima alarm kebakaran: membaca data ESP32 dari Firebase dan membunyikan alarm meski aplikasi ditutup.</td></tr>
+      <tr><td>Tanpa login?</td><td>Belum ada; ini celah yang saya sadari dan sudah masuk rencana perbaikan pertama.</td></tr>
+      <tr><td>Backend-nya apa?</td><td>Tidak ada; langsung ke Firebase Realtime Database (serverless dari sisi saya).</td></tr>
+      <tr><td>Kenapa Firebase?</td><td>Push real-time tanpa polling, plus tanda koneksi <code>.info/connected</code> gratis.</td></tr>
+      <tr><td>Database-nya di mana?</td><td>Region Singapura (<code>asia-southeast1</code>), node <code>/device</code>.</td></tr>
+      <tr><td>Kalau internet mati?</td><td>Status jadi OFFLINE setelah 20 detik, alarm tidak bisa dipicu; itu keterbatasan yang saya akui.</td></tr>
+      <tr><td>Bedanya dengan notifikasi biasa?</td><td>Memakai foreground service dan full-screen intent, jadi menembus layar kunci dan aplikasi lain.</td></tr>
+      <tr><td>Alarm-nya bisa dimatikan?</td><td>Bisa: “Senyapkan” hanya di HP ini; “Nonaktifkan alat” mengirim perintah ke Firebase.</td></tr>
+      <tr><td>Suaranya dari mana?</td><td>Dibangkitkan <code>AudioTrack</code> — tidak ada file audio di aplikasi.</td></tr>
+      <tr><td>Sensor yang dipakai?</td><td>MQ-2 untuk asap/gas, KY-026 untuk api, dibaca ESP32.</td></tr>
+      <tr><td>Kalibrasi bagaimana?</td><td>Uji langsung di ruangan, tiga zona dari nilai ADC; belum ada kalibrasi ppm.</td></tr>
+      <tr><td>Sudah diuji di HP apa?</td><td>HP fisik Android (Xiaomi/Redmi jadi kasus terberat karena MIUI), bukan hanya emulator.</td></tr>
+      <tr><td>Bahasa pemrogramannya?</td><td>Java 17, Android SDK native.</td></tr>
+      <tr><td>Versi minimum Android?</td><td>Android 7.0 (API 24), target Android 14 (API 34).</td></tr>
+      <tr><td>Ada test-nya?</td><td>Pengujian manual terstruktur; unit test otomatis belum ada — saya akui itu kekurangan.</td></tr>
+      <tr><td>Paling sulit apa?</td><td>Membuat alarm tetap muncul saat aplikasi ditutup dan HP terkunci di berbagai OEM.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2 class="sec"><span class="no">L3</span>Lampiran C — Kalimat Penutup &amp; Sikap Saat Ditekan</h2>
+
+  <div class="callout">
+    <b>Penutup presentasi (20 detik):</b> “Kesimpulannya, FireGuard IoT sudah bisa memantau asap dan api secara real-time, mengontrol alat dari jarak jauh, dan menjalankan alarm full-screen yang tetap berbunyi walaupun aplikasi ditutup atau HP terkunci. Yang belum sempurna adalah keamanan data dan ketergantungan pada internet — dua hal yang sudah saya petakan sebagai prioritas pengembangan berikutnya.”
+  </div>
+
+  <h3 style="font-size:12pt;margin:6mm 0 2mm;">Tiga pola jawaban yang aman</h3>
+  <table>
+    <thead><tr><th>Situasi</th><th>Kalimat yang dipakai</th></tr></thead>
+    <tbody>
+      <tr><td>Ditanya hal yang belum diimplementasikan</td><td>“Belum saya implementasikan. Yang sudah ada adalah …, jadi untuk sampai ke sana langkah berikutnya adalah ….”</td></tr>
+      <tr><td>Ditanya angka yang tidak kamu catat</td><td>“Saya tidak mencatat angka persisnya. Yang bisa saya pastikan dari kode adalah …; pengukuran latensinya saya lakukan secara kualitatif saat demo.”</td></tr>
+      <tr><td>Ditanya kelemahan</td><td>“Kelemahan utamanya …; dampaknya …; rencana perbaikannya ….” — jangan berhenti di pengakuan.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size:12pt;margin:6mm 0 2mm;">Yang sebaiknya tidak dilakukan</h3>
+  <ul>
+    <li>Mengklaim sudah diuji di perangkat yang belum pernah kamu pegang.</li>
+    <li>Menyebut angka latensi presisi tanpa catatan pengukuran.</li>
+    <li>Mengatakan “tidak ada kekurangan” — dosen akan mencari sendiri.</li>
+    <li>Menjelaskan kode baris per baris tanpa menyebut alasannya; sebut keputusan, baru detailnya.</li>
+  </ul>
+
+  <p class="small" style="margin-top:8mm;">Dokumen ini disusun dari pembacaan langsung kode sumber FireGuard IoT versi 1.4 (versionCode 5): <code>MainActivity.java</code>, <code>SettingsActivity.java</code>, <code>AlarmActivity.java</code>, <code>FireMonitorService.java</code>, <code>FireGuardReceiver.java</code>, <code>FirebaseData.java</code>, <code>AlarmState.java</code>, <code>SirenPlayer.java</code>, <code>PermissionHelper.java</code>, <code>AndroidManifest.xml</code>, <code>app/build.gradle</code>, dan <code>strings.xml</code>.</p>
+</section>
+
+</body>
+</html>

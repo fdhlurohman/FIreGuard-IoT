@@ -1,0 +1,62 @@
+flowchart LR
+    Pengguna((Pengguna))
+    ESP32((Perangkat ESP32))
+    OS((Android OS))
+    FB((Firebase RTDB))
+
+    subgraph Sistem["Aplikasi FireGuard IoT (com.fireguard.iot)"]
+        UC01(["Melihat dashboard pemantauan"])
+        UC02(["Melihat status koneksi Firebase"])
+        UC03(["Melihat status perangkat ONLINE / OFFLINE"])
+        UC04(["Melihat kadar asap dan klasifikasinya"])
+        UC05(["Melihat status sensor api"])
+        UC06(["Mengaktifkan / menonaktifkan sistem"])
+        UC07(["Menjalankan uji alarm dan sirene"])
+        UC08(["Membuka halaman Izin dan Pengaturan"])
+        UC09(["Mengaktifkan izin notifikasi"])
+        UC10(["Mengaktifkan izin notifikasi layar penuh"])
+        UC11(["Mengaktifkan izin pop-up / overlay"])
+        UC12(["Menonaktifkan optimasi baterai"])
+        UC13(["Mengaktifkan autostart MIUI / HyperOS"])
+        UC14(["Membuka Info Aplikasi"])
+        UC15(["Menerima alarm kebakaran otomatis"])
+        UC16(["Menyenyapkan alarm di HP"])
+        UC17(["Mematikan alarm dan menonaktifkan alat"])
+        UC18(["Menjalankan ulang pemantauan otomatis"])
+    end
+
+    Pengguna --> UC01
+    Pengguna --> UC02
+    Pengguna --> UC03
+    Pengguna --> UC04
+    Pengguna --> UC05
+    Pengguna --> UC06
+    Pengguna --> UC07
+    Pengguna --> UC08
+    Pengguna --> UC09
+    Pengguna --> UC10
+    Pengguna --> UC11
+    Pengguna --> UC12
+    Pengguna --> UC13
+    Pengguna --> UC14
+    Pengguna --> UC16
+    Pengguna --> UC17
+
+    ESP32 --> UC15
+    FB --> UC15
+    FB --> UC01
+    FB --> UC06
+    FB --> UC17
+    OS --> UC09
+    OS --> UC10
+    OS --> UC11
+    OS --> UC12
+    OS --> UC13
+    OS --> UC18
+
+    UC09 -.->|"«extend»"| UC08
+    UC10 -.->|"«extend»"| UC08
+    UC11 -.->|"«extend»"| UC08
+    UC12 -.->|"«extend»"| UC08
+    UC13 -.->|"«extend»"| UC08
+    UC14 -.->|"«extend»"| UC08

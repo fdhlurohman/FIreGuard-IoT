@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FireGuard IoT</string>
+    <string name="app_subtitle">Sistem Pemantau Kebakaran</string>
+
+    <string name="status_connected">TERHUBUNG</string>
+    <string name="status_disconnected">TERPUTUS</string>
+
+    <string name="system_active">SISTEM SIAGA AKTIF</string>
+    <string name="system_inactive">SISTEM DINONAKTIFKAN</string>
+    <string name="system_active_desc">Seluruh sensor api &amp; asap memantau area secara real-time.</string>
+    <string name="system_inactive_desc">Pemantauan dihentikan sementara. Sensor tidak akan memicu alarm.</string>
+    <string name="switch_hint">Ketuk sakelar untuk mengaktifkan / menonaktifkan alat</string>
+    <string name="device_waiting">Menunggu data perangkat…</string>
+    <string name="device_online">Perangkat ONLINE</string>
+    <string name="device_offline">Perangkat OFFLINE</string>
+
+    <string name="label_smoke">KADAR ASAP</string>
+    <string name="unit_smoke">ADC / PPM</string>
+    <string name="sensor_mq2">Sensor MQ-2</string>
+    <string name="badge_normal">NORMAL</string>
+    <string name="badge_warning">WASPADA</string>
+    <string name="badge_danger">BAHAYA ASAP</string>
+    <string name="badge_inactive">NONAKTIF</string>
+
+    <string name="label_flame">SENSOR API</string>
+    <string name="sensor_ky026">Sensor KY-026</string>
+    <string name="flame_safe">AMAN</string>
+    <string name="flame_detected">API TERDETEKSI!</string>
+
+    <string name="btn_test_alarm">Uji Alarm &amp; Sirene</string>
+    <string name="test_hint">Simulasi layar darurat untuk presentasi</string>
+
+    <string name="btn_settings">Izin dan pengaturan alarm</string>
+    <string name="onboarding_title">Aktifkan Izin Alarm Dulu</string>
+    <string name="onboarding_message">Supaya alarm tetap berbunyi dan tampil di layar walaupun aplikasi ditutup, di-swipe dari Recent Apps, atau HP terkunci, FireGuard butuh beberapa izin Android.\n\nKetuk \"Atur Sekarang\", lalu ikuti daftar izin bertanda ✖ satu per satu sampai semuanya bertanda ✔.</string>
+    <string name="onboarding_start">Atur Sekarang</string>
+    <string name="onboarding_later">Nanti Saja</string>
+    <string name="settings_title">Izin &amp; Pengaturan</string>
+    <string name="settings_subtitle">Alarm latar belakang</string>
+    <string name="settings_back">Kembali</string>
+    <string name="settings_summary_intro">Memeriksa status izin…</string>
+    <string name="settings_summary_progress">%1$d dari %2$d izin wajib sudah aktif. Ketuk baris di bawah untuk membuka pengaturan HP yang sesuai.</string>
+    <string name="settings_all_ready">Semua izin wajib sudah aktif. Alarm siap berbunyi walaupun aplikasi ditutup atau HP terkunci.</string>
+    <string name="settings_footer">Setelah mengubah izin di pengaturan HP, kembali ke halaman ini agar statusnya diperbarui. Pada Redmi/Poco (MIUI/HyperOS) beberapa izin tambahan ada di menu Keamanan dan Baterai.</string>
+
+    <string name="settings_desc_notif">Notifikasi pemantauan dan alarm. Wajib agar alarm bisa muncul.</string>
+    <string name="settings_desc_fullscreen">Khusus Android 14+: izinkan alarm tampil memenuhi layar saat HP terkunci.</string>
+    <string name="settings_desc_overlay">Izinkan pop-up saat aplikasi berjalan di latar belakang.</string>
+    <string name="settings_desc_battery">Pilih \"Tanpa batasan\" supaya sistem tidak menghentikan pemantauan.</string>
+    <string name="settings_desc_autostart">Aktifkan agar FireGuard kembali memantau setelah HP dinyalakan ulang.</string>
+    <string name="settings_desc_appinfo">Semua izin aplikasi dalam satu halaman pengaturan sistem.</string>
+
+    <string name="settings_status_on">AKTIF</string>
+    <string name="settings_status_off">BELUM AKTIF</string>
+    <string name="settings_status_action">ATUR</string>
+    <string name="settings_status_auto">OTOMATIS</string>
+    <string name="settings_status_info">BUKA</string>
+
+    <string name="settings_toast_fullscreen_auto">Android versi ini mengizinkan notifikasi layar penuh secara otomatis. Tidak ada pengaturan tambahan.</string>
+    <string name="settings_toast_notif_denied">Notifikasi belum diizinkan. Alarm tidak akan muncul saat aplikasi ditutup.</string>
+
+    <string name="permissions_dialog_title">Izin Alarm &amp; Latar Belakang</string>
+    <string name="permissions_dialog_message">Aktifkan semua izin bertanda silang agar notifikasi dan layar alarm tetap muncul saat aplikasi ditutup, di-swipe dari Recent Apps, atau HP terkunci.\n\nKhusus Redmi/Poco (MIUI/HyperOS), izin Autostart wajib aktif.</string>
+    <string name="permission_item_notif">Izin Notifikasi Aplikasi</string>
+    <string name="permission_item_fullscreen">Izin Notifikasi Layar Penuh (Android 14+)</string>
+    <string name="permission_item_overlay">Izinkan Pop-up / Tampil di Atas Aplikasi Lain</string>
+    <string name="permission_item_battery">Baterai: Tanpa Batasan (matikan optimasi)</string>
+    <string name="permission_item_autostart">Autostart MIUI / HyperOS (Redmi, Poco)</string>
+    <string name="permission_item_appinfo">Info Aplikasi</string>
+    <string name="toast_overlay_needed">Aktifkan \"Tampilkan pop-up saat berjalan di latar belakang\" agar alarm bisa muncul sendiri</string>
+
+    <string name="channel_monitor_name">Pemantauan FireGuard</string>
+    <string name="channel_monitor_desc">Notifikasi persisten pemantauan sensor kebakaran</string>
+    <string name="channel_alarm_name">Alarm Kebakaran</string>
+    <string name="channel_alarm_desc">Peringatan darurat kebakaran prioritas tinggi</string>
+    <string name="monitor_notif_title">FireGuard aktif memantau sensor kebakaran</string>
+    <string name="monitor_notif_text">Sistem siaga · memantau asap &amp; api</string>
+    <string name="alarm_notif_title">BAHAYA KEBAKARAN!</string>
+    <string name="alarm_notif_text">Sensor mendeteksi api / asap berbahaya</string>
+
+    <string name="alarm_title">BAHAYA KEBAKARAN!</string>
+    <string name="alarm_subtitle">ALARM AKTIF</string>
+    <string name="alarm_note">Segera evakuasi area dan periksa titik sensor. Alarm akan berbunyi sampai dimatikan.</string>
+    <string name="alarm_cause_wait">Membaca data sensor…</string>
+    <string name="alarm_cause_smoke">Kadar Asap: %1$d</string>
+    <string name="alarm_cause_smoke_high">Asap Tinggi: %1$d</string>
+    <string name="alarm_cause_flame">Api Terdeteksi!</string>
+    <string name="alarm_cause_flame_safe">Sensor Api: Aman</string>
+    <string name="btn_disable_all">MATIKAN ALARM &amp; NONAKTIFKAN ALAT</string>
+    <string name="btn_silence">SENYAPKAN HP SAJA</string>
+    <string name="btn_silenced">HP DISENYAPKAN</string>
+
+    <string name="toast_control_failed">Gagal mengirim perintah ke Firebase</string>
+    <string name="toast_permission_needed">Izinkan notifikasi &amp; full-screen intent agar alarm tetap muncul saat layar terkunci</string>
+    <string name="notification_permission_title">Izin alarm</string>
+</resources>

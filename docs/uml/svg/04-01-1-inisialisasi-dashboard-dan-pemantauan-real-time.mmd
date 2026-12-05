@@ -1,0 +1,45 @@
+sequenceDiagram
+    autonumber
+    actor U as Pengguna
+    participant MA as MainActivity
+    participant FD as FirebaseData
+    participant DB as DatabaseReference
+    participant FB as Firebase RTDB
+    participant FS as FireMonitorService
+
+    U->>MA: Buka aplikasi
+    MA->>MA: onCreate(), bindViews()
+    MA->>MA: setupSwitch(), setupTestAlarmButton(), setupSettingsButton()
+    MA->>FD: device()
+    FD->>FD: get() lalu getInstance()
+    FD->>DB: getReference("device")
+    DB-->>MA: DatabaseReference deviceRef
+    MA->>DB: addValueEventListener(deviceListener)
+    DB->>FB: Berlangganan /device
+    MA->>DB: addValueEventListener(connectionListener)
+    DB->>FB: Berlangganan /.info/connected
+    MA->>MA: renderDashboard()
+    MA->>MA: onStart()
+    MA->>FS: startForegroundService()
+    MA->>MA: ticker.post(tick) tiap 1000 ms
+
+    FB-->>DB: Snapshot /device berubah
+    DB-->>MA: onDataChange(snapshot)
+    MA->>MA: baca sistem_aktif, kadar_asap, terdeteksi_api
+    MA->>MA: clamp kadar_asap 0..4095
+    MA->>MA: lastDataElapsed = SystemClock.elapsedRealtime()
+    MA->>MA: renderDashboard()
+    MA->>MA: updateDeviceStatusLine()
+
+    loop Setiap 1000 ms
+        MA->>MA: selisih elapsedRealtime
+        alt selisih <= 20 detik
+            MA->>U: "Perangkat ONLINE"
+        else lebih dari 20 detik
+            MA->>U: "Perangkat OFFLINE"
+        end
+    end
+
+    FB-->>DB: Snapshot /.info/connected
+    DB-->>MA: onDataChange(true/false)
+    MA->>U: Badge TERHUBUNG / TERPUTUS

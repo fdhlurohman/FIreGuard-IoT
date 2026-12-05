@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    participant OS as Android OS
+    participant FS as FireMonitorService
+    participant AM as AlarmManager
+    participant FR as FireGuardReceiver
+    participant FB as Firebase RTDB
+
+    OS->>FS: onTaskRemoved(rootIntent)
+    FS->>AM: set(ELAPSED_REALTIME_WAKEUP, now + 2000 ms)
+    AM->>FR: Broadcast ACTION_RESTART_MONITOR
+    FR->>FS: startForegroundService(FireMonitorService)
+    FS->>FS: onCreate(), createChannels(), startForegroundSafely()
+    FS->>FB: addValueEventListener(/device)
+    FS-->>OS: onStartCommand() mengembalikan START_STICKY
+
+    alt HP dinyalakan ulang atau aplikasi diperbarui
+        OS->>FR: BOOT_COMPLETED / QUICKBOOT_POWERON / MY_PACKAGE_REPLACED
+        FR->>FS: startForegroundService(FireMonitorService)
+        FS->>FB: addValueEventListener(/device)
+    end

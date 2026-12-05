@@ -1,0 +1,11 @@
+flowchart LR
+    ESP32["Perangkat ESP32<br/>MQ-2 + KY-026"] -->|"tulis /device"| FB[("Firebase RTDB<br/>fireguard-iot-16c42")]
+    FB -->|"ValueEventListener"| APP["Aplikasi Android<br/>com.fireguard.iot"]
+    APP -->|"sistem_aktif, status_bahaya"| FB
+    APP --> UI["Dashboard<br/>MainActivity"]
+    APP --> SET["Halaman izin<br/>SettingsActivity"]
+    APP --> AL["Layar darurat<br/>AlarmActivity"]
+    APP --> SVC["Foreground service<br/>FireMonitorService"]
+    SVC --> AL
+    RC["FireGuardReceiver"] --> SVC
+    ANDROID["Android OS<br/>Settings, notifikasi, AlarmManager"] --- APP

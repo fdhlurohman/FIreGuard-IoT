@@ -1,0 +1,23 @@
+flowchart TD
+    A([AlarmActivity dibuka]) --> B["onCreate()"]
+    B --> C["AlarmState.setAlarmVisible(true) dan setMuted(false)"]
+    C --> D["configureLockScreenBehaviour()"]
+    D --> E["updateCause(smoke, flame)"]
+    E --> F["startPulseAnimation()"]
+    F --> G["startAlarmFeedback(): SirenPlayer + Vibrator"]
+    G --> H["attachRealtimeDetails()"]
+    H --> I["setupButtons()"]
+    I --> J{"Aksi pengguna"}
+    J -->|"Senyapkan HP saja"| K["AlarmState.setMuted(true)"]
+    K --> L["stopAlarmFeedback(), cancelAlarmNotification()"]
+    L --> M["Tombol menjadi btn_silenced dan disabled"]
+    J -->|"Matikan alarm dan nonaktifkan alat"| N["stopAlarmFeedback(), cancelAlarmNotification()"]
+    N --> O["updateChildren: sistem_aktif=false, status_bahaya=false"]
+    O --> P["AlarmState.reset() lalu finish()"]
+    J -->|"Tombol back"| Q{"sudah silenced ?"}
+    Q -->|"Belum"| R["btnSilence.performClick()"]
+    Q -->|"Sudah"| S["super.onBackPressed()"]
+    R --> S
+    M --> T([Alarm tetap tampil, sirene berhenti])
+    S --> U["onDestroy(): stopAlarmFeedback, remove listener, setAlarmVisible(false)"]
+    P --> U

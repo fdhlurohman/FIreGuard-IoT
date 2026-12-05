@@ -1,0 +1,38 @@
+sequenceDiagram
+    autonumber
+    participant FB as Firebase RTDB
+    participant FS as FireMonitorService
+    participant AS as AlarmState
+    participant NM as NotificationManager
+    participant AA as AlarmActivity
+    participant SP as SirenPlayer
+
+    Note over FS: Service berjalan foreground tipe dataSync
+    FS->>FB: addValueEventListener(/device)
+    FB-->>FS: onDataChange(snapshot)
+    FS->>FS: baca sistem_aktif, status_bahaya, kadar_asap, terdeteksi_api
+    alt sistem_aktif false atau status_bahaya false
+        FS->>AS: reset()
+        FS->>NM: cancel(NOTIF_ID_ALARM)
+    else Kondisi bahaya aktif
+        FS->>AS: isAlarmVisible(), isMuted()
+        alt Alarm sudah tampil atau sudah disenyapkan
+            FS-->>FS: berhenti, tidak meluncurkan ulang
+        else Belum ada alarm
+            FS->>FS: cek lastAlarmLaunch, minimal 15000 ms
+            FS->>NM: notify(NOTIF_ID_ALARM, fullScreenIntent)
+            FS->>AA: startActivity(AlarmActivity + EXTRA_SMOKE/EXTRA_FLAME)
+            AA->>AS: setAlarmVisible(true), setMuted(false)
+            AA->>AA: configureLockScreenBehaviour()
+            AA->>SP: new SirenPlayer(context)
+            AA->>SP: start()
+            SP->>SP: forceAlarmVolume(), AudioTrack.play()
+            AA->>AA: vibrator.vibrate(pattern, 0)
+            AA->>FB: addValueEventListener(/device)
+            FB-->>AA: onDataChange
+            AA->>AA: updateCause(smoke, flame)
+            alt testMode false dan status_bahaya/sistem_aktif jadi false
+                AA->>AA: finish()
+            end
+        end
+    end

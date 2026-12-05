@@ -1,0 +1,34 @@
+sequenceDiagram
+    autonumber
+    actor U as Pengguna
+    participant AA as AlarmActivity
+    participant AS as AlarmState
+    participant SP as SirenPlayer
+    participant NM as NotificationManager
+    participant FB as Firebase RTDB
+
+    U->>AA: Ketuk btn_silence
+    AA->>AS: setMuted(true)
+    AA->>SP: stop()
+    SP->>SP: track.pause(), flush(), release()
+    AA->>AA: vibrator.cancel()
+    AA->>NM: cancel(NOTIF_ID_ALARM)
+    AA->>U: Tombol menjadi "HP DISENYAPKAN" dan disabled
+
+    U->>AA: Ketuk btn_disable_all
+    AA->>SP: stop()
+    AA->>NM: cancel(NOTIF_ID_ALARM)
+    AA->>FB: updateChildren(sistem_aktif false, status_bahaya false)
+    FB-->>AA: Task selesai
+    AA->>AS: reset()
+    AA->>AA: finish()
+    AA->>AA: onDestroy(), stopAlarmFeedback()
+
+    alt Pengguna menekan tombol back
+        AA->>AA: cek silenced
+        alt Belum disenyapkan
+            AA->>AA: btnSilence.performClick()
+        end
+        AA->>AA: super.onBackPressed()
+        AA->>AA: onDestroy(), setAlarmVisible(false)
+    end

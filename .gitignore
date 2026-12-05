@@ -1,0 +1,24 @@
+.gradle/
+build/
+app/build/
+local.properties
+keystore.properties
+keystore/
+*.jks
+*.keystore
+*.log
+.idea/
+
+# Konfigurasi Firebase (berisi API key proyek) — sediakan sendiri secara lokal
+app/google-services.json
+
+# Hasil build dokumentasi UML (dibuat ulang oleh docs/uml/build-uml.mjs)
+docs/uml/uml-preview.html
+docs/uml/.tools/node_modules/
+
+# Artefak build
+*.apk
+*.aab
+
+# Penanda Freebuff Desktop
+.freebuff/

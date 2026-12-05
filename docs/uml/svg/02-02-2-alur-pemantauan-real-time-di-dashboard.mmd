@@ -1,0 +1,26 @@
+flowchart TD
+    A([Listener terpasang]) --> B{"onDataChange / onCancelled ?"}
+    B -->|"onDataChange"| C["Baca sistem_aktif, kadar_asap, terdeteksi_api"]
+    C --> D["systemActive = toBoolean(sistem_aktif)"]
+    D --> E["smokeValue = clamp toInt(kadar_asap), 0..4095"]
+    E --> F["flameDetected = toBoolean(terdeteksi_api)"]
+    F --> G["hasDeviceData = true"]
+    G --> H["lastDataElapsed = SystemClock.elapsedRealtime()"]
+    H --> I["renderDashboard()"]
+    I --> J["updateDeviceStatusLine()"]
+    J --> K{"smokeValue > 2000 ?"}
+    K -->|"Ya"| L["Badge BAHAYA ASAP, progress merah"]
+    K -->|"Tidak"| M{"smokeValue >= 1500 ?"}
+    M -->|"Ya"| N["Badge WASPADA, progress kuning"]
+    M -->|"Tidak"| O["Badge NORMAL, progress hijau"]
+    L --> P["Perbarui status api dan status sistem"]
+    N --> P
+    O --> P
+    P --> Q["Ticker 1000 ms: selisih elapsedRealtime"]
+    Q --> R{"selisih <= 20 detik ?"}
+    R -->|"Ya"| S["Perangkat ONLINE"]
+    R -->|"Tidak"| T["Perangkat OFFLINE"]
+    S --> U([Selesai])
+    T --> U
+    B -->|"onCancelled"| V["setConnectionState(false)"]
+    V --> U

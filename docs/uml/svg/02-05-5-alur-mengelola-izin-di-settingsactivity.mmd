@@ -1,0 +1,32 @@
+flowchart TD
+    A([Pengguna mengetuk ikon gear]) --> B["MainActivity.openSettingsScreen()"]
+    B --> C["SettingsActivity.onCreate()"]
+    C --> D["addNotificationRow s.d. addAppInfoRow"]
+    D --> E["onResume()"]
+    E --> F["refreshRows() untuk 6 baris"]
+    F --> G["Hitung izin wajib: notifikasi, full-screen, overlay, baterai"]
+    G --> H{"Semua izin wajib AKTIF ?"}
+    H -->|"Ya"| I["Ringkasan settings_all_ready warna emerald"]
+    H -->|"Tidak"| J["Ringkasan 'x dari y izin wajib sudah aktif'"]
+    I --> K{"Baris diketuk"}
+    J --> K
+    K -->|"Notifikasi"| L{"API >= 33 dan POST_NOTIFICATIONS belum diberikan ?"}
+    L -->|"Ya"| M["requestPermissions POST_NOTIFICATIONS"]
+    L -->|"Tidak"| N["openAppNotificationSettings()"]
+    K -->|"Full-screen"| O{"Android 14+ ?"}
+    O -->|"Tidak"| P["Toast settings_toast_fullscreen_auto"]
+    O -->|"Ya"| Q["openFullScreenIntentSettings()"]
+    K -->|"Overlay"| R["openOverlaySettings()"]
+    K -->|"Baterai"| S["openBatterySettings()"]
+    K -->|"Autostart"| T["openAutostartSettings()"]
+    K -->|"Info Aplikasi"| U["openAppDetails()"]
+    M --> V["Pengguna kembali ke aplikasi"]
+    N --> V
+    Q --> V
+    R --> V
+    S --> V
+    T --> V
+    U --> V
+    P --> V
+    V --> W["onResume() memanggil refreshRows() lagi"]
+    W --> E

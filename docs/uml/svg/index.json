@@ -1,0 +1,117 @@
+[
+  {
+    "file": "01-use-case.md",
+    "title": "01 — Use Case Diagram FireGuard IoT",
+    "diagrams": [
+      {
+        "no": 1,
+        "title": "Use Case Diagram FireGuard IoT",
+        "svg": "01-01-use-case-diagram-fireguard-iot.svg"
+      }
+    ]
+  },
+  {
+    "file": "02-activity-diagrams.md",
+    "title": "02 — Activity Diagram FireGuard IoT",
+    "diagrams": [
+      {
+        "no": 2,
+        "title": "1. Alur masuk aplikasi dan onboarding izin",
+        "svg": "02-01-1-alur-masuk-aplikasi-dan-onboarding-izin.svg"
+      },
+      {
+        "no": 3,
+        "title": "2. Alur pemantauan real-time di dashboard",
+        "svg": "02-02-2-alur-pemantauan-real-time-di-dashboard.svg"
+      },
+      {
+        "no": 4,
+        "title": "3. Alur mengaktifkan / menonaktifkan sistem",
+        "svg": "02-03-3-alur-mengaktifkan-menonaktifkan-sistem.svg"
+      },
+      {
+        "no": 5,
+        "title": "4. Alur monitoring latar belakang dan alarm otomatis",
+        "svg": "02-04-4-alur-monitoring-latar-belakang-dan-alarm-otomatis.svg"
+      },
+      {
+        "no": 6,
+        "title": "5. Alur mengelola izin di SettingsActivity",
+        "svg": "02-05-5-alur-mengelola-izin-di-settingsactivity.svg"
+      },
+      {
+        "no": 7,
+        "title": "6. Alur interaksi layar alarm",
+        "svg": "02-06-6-alur-interaksi-layar-alarm.svg"
+      },
+      {
+        "no": 8,
+        "title": "7. Alur pemantauan dijalankan ulang otomatis",
+        "svg": "02-07-7-alur-pemantauan-dijalankan-ulang-otomatis.svg"
+      }
+    ]
+  },
+  {
+    "file": "03-class-diagram.md",
+    "title": "03 — Class Diagram FireGuard IoT",
+    "diagrams": [
+      {
+        "no": 9,
+        "title": "Diagram kelas utama",
+        "svg": "03-01-diagram-kelas-utama.svg"
+      }
+    ]
+  },
+  {
+    "file": "04-sequence-diagrams.md",
+    "title": "04 — Sequence Diagram FireGuard IoT",
+    "diagrams": [
+      {
+        "no": 10,
+        "title": "1. Inisialisasi dashboard dan pemantauan real-time",
+        "svg": "04-01-1-inisialisasi-dashboard-dan-pemantauan-real-time.svg"
+      },
+      {
+        "no": 11,
+        "title": "2. Mengaktifkan atau menonaktifkan sistem",
+        "svg": "04-02-2-mengaktifkan-atau-menonaktifkan-sistem.svg"
+      },
+      {
+        "no": 12,
+        "title": "3. Pemantauan latar belakang dan alarm otomatis",
+        "svg": "04-03-3-pemantauan-latar-belakang-dan-alarm-otomatis.svg"
+      },
+      {
+        "no": 13,
+        "title": "4. Membuka halaman izin dan mengubah izin di Settings HP",
+        "svg": "04-04-4-membuka-halaman-izin-dan-mengubah-izin-di-settings-hp.svg"
+      },
+      {
+        "no": 14,
+        "title": "5. Uji alarm dan sirene dari dashboard",
+        "svg": "04-05-5-uji-alarm-dan-sirene-dari-dashboard.svg"
+      },
+      {
+        "no": 15,
+        "title": "6. Interaksi layar alarm: senyapkan atau nonaktifkan alat",
+        "svg": "04-06-6-interaksi-layar-alarm-senyapkan-atau-nonaktifkan-alat.svg"
+      },
+      {
+        "no": 16,
+        "title": "7. Pemantauan dijalankan ulang setelah task ditutup atau HP reboot",
+        "svg": "04-07-7-pemantauan-dijalankan-ulang-setelah-task-ditutup-atau-hp-reboot.svg"
+      }
+    ]
+  },
+  {
+    "file": "README.md",
+    "title": "Dokumentasi UML — FireGuard IoT",
+    "diagrams": [
+      {
+        "no": 17,
+        "title": "Ringkasan arsitektur",
+        "svg": "05-01-ringkasan-arsitektur.svg"
+      }
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "name": "fireguard-uml-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Alat bantu render diagram Mermaid ke SVG dan PDF untuk dokumentasi UML FireGuard IoT",
+  "scripts": {
+    "build": "node ../build-uml.mjs"
+  },
+  "dependencies": {
+    "@mermaid-js/mermaid-cli": "^11.4.2"
+  }
+}

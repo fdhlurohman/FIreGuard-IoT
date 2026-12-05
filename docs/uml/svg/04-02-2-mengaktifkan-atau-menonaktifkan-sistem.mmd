@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    actor U as Pengguna
+    participant MA as MainActivity
+    participant DB as DatabaseReference
+    participant FB as Firebase RTDB
+
+    U->>MA: Ketuk MaterialSwitch switch_system
+    MA->>MA: cek bindingSwitch
+    alt bindingSwitch true
+        MA-->>MA: abaikan, ini render UI
+    else bindingSwitch false
+        MA->>MA: systemActive = isChecked
+        MA->>MA: renderDashboard()
+        MA->>DB: child("sistem_aktif").setValue(isChecked)
+        DB->>FB: Tulis /device/sistem_aktif
+        alt Berhasil
+            FB-->>DB: Task sukses
+            DB-->>MA: callback sukses
+            MA->>U: Dashboard menampilkan status baru
+        else Gagal
+            FB-->>DB: Task gagal
+            DB-->>MA: addOnFailureListener
+            MA->>U: Toast "Gagal mengirim perintah ke Firebase"
+        end
+    end

@@ -1,0 +1,274 @@
+classDiagram
+    direction LR
+
+    class MainActivity {
+        -int REQ_NOTIFICATION_PERMISSION
+        -String PREFS_NAME
+        -String KEY_ONBOARDING_SHOWN
+        -MaterialSwitch switchSystem
+        -TextView tvConnection
+        -TextView tvSystemState
+        -TextView tvSystemDesc
+        -TextView tvDeviceStatus
+        -TextView tvSmokeValue
+        -TextView tvSmokeBadge
+        -TextView tvFlameState
+        -ProgressBar progressSmoke
+        -ImageView ivFlame
+        -View containerHero
+        -View heroIconWrap
+        -MaterialCardView cardSmoke
+        -MaterialCardView cardFlame
+        -ImageView ivSettings
+        -DatabaseReference deviceRef
+        -ValueEventListener deviceListener
+        -ValueEventListener connectionListener
+        -boolean bindingSwitch
+        -boolean systemActive
+        -boolean flameDetected
+        -int smokeValue
+        -long lastDataElapsed
+        -boolean hasDeviceData
+        -boolean permissionRequested
+        -Handler ticker
+        -Runnable tick
+        -void bindViews()
+        -void setupSwitch()
+        -void setupTestAlarmButton()
+        -void attachRealtimeListeners()
+        -void renderDashboard()
+        -void updateDeviceStatusLine()
+        -void setConnectionState(boolean connected)
+        -void startMonitoringService()
+        -void setupSettingsButton()
+        -void openSettingsScreen()
+        -void updateSettingsButton()
+        -boolean maybeShowPermissionOnboarding()
+        -boolean permissionsReady()
+        -void ensureAlarmPermissions()
+        -void requestNotificationPermission()
+        -int color(int resourceId)
+        #onCreate(Bundle savedInstanceState) void
+        #onStart() void
+        #onResume() void
+        #onStop() void
+        #onDestroy() void
+    }
+
+    class SettingsActivity {
+        -int REQ_NOTIFICATION_PERMISSION
+        -int STATE_ON
+        -int STATE_OFF
+        -int STATE_AUTO
+        -int STATE_ACTION
+        -int STATE_INFO
+        -List~Row~ rows
+        -LinearLayout container
+        -TextView tvSummary
+        -void addNotificationRow()
+        -void addFullScreenRow()
+        -void addOverlayRow()
+        -void addBatteryRow()
+        -void addAutostartRow()
+        -void addAppInfoRow()
+        -void addRow(int titleRes, int descRes, StateProvider provider, boolean required, Runnable action)
+        -void handleNotificationClick()
+        -void refreshRows()
+        -void applyStatus(TextView status, int state)
+        #onCreate(Bundle savedInstanceState) void
+        #onResume() void
+        #onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) void
+    }
+
+    class StateProvider {
+        <<interface>>
+        +state() int
+    }
+
+    class Row {
+        +TextView status
+        +StateProvider provider
+        +boolean required
+        +Row(TextView status, StateProvider provider, boolean required)
+    }
+
+    class AlarmActivity {
+        +String EXTRA_TEST
+        +String EXTRA_SMOKE
+        +String EXTRA_FLAME
+        -int NOTIF_ID_ALARM
+        -SirenPlayer siren
+        -Vibrator vibrator
+        -TextView tvCause
+        -MaterialButton btnSilence
+        -DatabaseReference deviceRef
+        -ValueEventListener deviceListener
+        -boolean testMode
+        -boolean silenced
+        -void configureLockScreenBehaviour()
+        -void startPulseAnimation()
+        -void startAlarmFeedback()
+        -void stopAlarmFeedback()
+        -void attachRealtimeDetails()
+        -void updateCause(int smoke, boolean flame)
+        -void setupButtons()
+        -void disableDeviceAndStop()
+        -void cancelAlarmNotification()
+        +onBackPressed() void
+        #onCreate(Bundle savedInstanceState) void
+        #onDestroy() void
+    }
+
+    class FireMonitorService {
+        -String TAG
+        +String CHANNEL_MONITOR
+        +String CHANNEL_ALARM
+        -int NOTIF_ID_MONITOR
+        -int NOTIF_ID_ALARM
+        -DatabaseReference deviceRef
+        -ValueEventListener deviceListener
+        -long lastAlarmLaunch
+        -void startForegroundSafely()
+        -void createChannels()
+        -Notification buildMonitorNotification()
+        -void attachListener()
+        -void launchAlarm(int smoke, boolean flame)
+        -void cancelAlarmNotification()
+        #onCreate() void
+        +onStartCommand(Intent intent, int flags, int startId) int
+        +onTaskRemoved(Intent rootIntent) void
+        +onBind(Intent intent) IBinder
+        #onDestroy() void
+    }
+
+    class FireGuardReceiver {
+        +String ACTION_RESTART_MONITOR
+        +onReceive(Context context, Intent intent) void
+    }
+
+    class FirebaseData {
+        <<final>>
+        +String DATABASE_URL
+        +String DEVICE_PATH
+        -FirebaseData()
+        +get() FirebaseDatabase
+        +device() DatabaseReference
+        +toBoolean(Object value) boolean
+        +toInt(Object value) int
+        +toLong(Object value) long
+    }
+
+    class AlarmState {
+        <<final>>
+        -Object LOCK
+        -boolean alarmVisible
+        -boolean muted
+        -AlarmState()
+        +isAlarmVisible() boolean
+        +setAlarmVisible(boolean visible) void
+        +isMuted() boolean
+        +setMuted(boolean value) void
+        +reset() void
+    }
+
+    class SirenPlayer {
+        <<final>>
+        -String TAG
+        -int SAMPLE_RATE
+        -double DURATION
+        -double BASE_FREQ
+        -double SWEEP
+        -Context context
+        -AudioTrack track
+        -boolean playing
+        +SirenPlayer(Context context)
+        +isPlaying() boolean
+        +start() void
+        +stop() void
+        -release() void
+        -forceAlarmVolume() void
+        -buildSirenBuffer() short[]
+    }
+
+    class PermissionHelper {
+        <<final>>
+        -PermissionHelper()
+        +notificationAllowed(Context context) boolean
+        +canUseFullScreenIntent(Context context) boolean
+        +canDrawOverlays(Context context) boolean
+        +isIgnoringBatteryOptimizations(Context context) boolean
+        +isMiui() boolean
+        +openAppNotificationSettings(Context context) void
+        +openFullScreenIntentSettings(Context context) void
+        +openOverlaySettings(Context context) void
+        +openBatterySettings(Context context) void
+        +openAutostartSettings(Context context) void
+        +openAppDetails(Context context) void
+    }
+
+    class DatabaseReference {
+        <<Firebase SDK>>
+        +child(String path) DatabaseReference
+        +setValue(Object value) Task
+        +updateChildren(Map updates) Task
+        +addValueEventListener(ValueEventListener listener) ValueEventListener
+        +removeEventListener(ValueEventListener listener) void
+    }
+
+    class ValueEventListener {
+        <<interface Firebase SDK>>
+        +onDataChange(DataSnapshot snapshot) void
+        +onCancelled(DatabaseError error) void
+    }
+
+    class DataSnapshot {
+        <<Firebase SDK>>
+        +child(String path) DataSnapshot
+        +getValue() Object
+    }
+
+    class FirebaseDatabase {
+        <<Firebase SDK>>
+        +getInstance() FirebaseDatabase
+        +getReference(String path) DatabaseReference
+    }
+
+    MainActivity --|> AppCompatActivity
+    SettingsActivity --|> AppCompatActivity
+    AlarmActivity --|> AppCompatActivity
+    FireMonitorService --|> Service
+    FireGuardReceiver --|> BroadcastReceiver
+
+    MainActivity ..> FirebaseData : memakai
+    MainActivity ..> FireMonitorService : startForegroundService
+    MainActivity ..> SettingsActivity : membuka
+    MainActivity ..> AlarmActivity : uji alarm
+    MainActivity ..> PermissionHelper : memeriksa izin
+    MainActivity --> DatabaseReference : deviceRef
+
+    SettingsActivity ..> PermissionHelper : membuka halaman izin
+    SettingsActivity *-- Row : berisi 6 baris
+    Row --> StateProvider : status()
+
+    AlarmActivity ..> FirebaseData : membaca dan menulis
+    AlarmActivity *-- SirenPlayer : membuat
+    AlarmActivity ..> AlarmState : visible dan muted
+    AlarmActivity --> DatabaseReference : deviceRef
+
+    FireMonitorService ..> FirebaseData : memakai
+    FireMonitorService ..> AlarmActivity : meluncurkan
+    FireMonitorService ..> AlarmState : mencegah alarm ganda
+    FireMonitorService ..> FireGuardReceiver : menjadwalkan restart
+
+    FireGuardReceiver ..> FireMonitorService : menghidupkan ulang
+
+    FirebaseData ..> FirebaseDatabase : getInstance
+    FirebaseData ..> DatabaseReference : getReference
+    MainActivity ..> ValueEventListener : mendaftarkan
+    FireMonitorService ..> ValueEventListener : mendaftarkan
+    AlarmActivity ..> ValueEventListener : mendaftarkan
+    ValueEventListener ..> DataSnapshot : menerima
+
+    note for FirebaseData "Satu-satunya pintu akses data. Tidak ada Repository/ViewModel."
+    note for SettingsActivity "StateProvider dan Row adalah kelas internal (nested)."
+    note for FireMonitorService "Foreground service tipe dataSync, START_STICKY."

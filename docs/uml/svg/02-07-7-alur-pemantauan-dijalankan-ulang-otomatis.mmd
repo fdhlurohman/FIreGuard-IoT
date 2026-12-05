@@ -1,0 +1,15 @@
+flowchart TD
+    A([Pemicu]) --> B{"Jenis pemicu"}
+    B -->|"Aplikasi dibuka"| C["startForegroundService(FireMonitorService)"]
+    B -->|"BOOT_COMPLETED / QUICKBOOT_POWERON / MY_PACKAGE_REPLACED"| D["FireGuardReceiver.onReceive()"]
+    B -->|"Task di-swipe dari Recent Apps"| E["FireMonitorService.onTaskRemoved()"]
+    E --> F["AlarmManager.set ELAPSED_REALTIME_WAKEUP +2000 ms"]
+    F --> G["Broadcast ACTION_RESTART_MONITOR"]
+    G --> D
+    D --> H{"SDK >= 26 ?"}
+    H -->|"Ya"| C
+    H -->|"Tidak"| I["startService(FireMonitorService)"]
+    C --> J["FireMonitorService.onCreate()"]
+    I --> J
+    J --> K["START_STICKY pada onStartCommand()"]
+    K --> L([Pemantauan aktif kembali])
