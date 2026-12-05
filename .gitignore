@@ -12,6 +12,9 @@ keystore/
 # Konfigurasi Firebase (berisi API key proyek) — sediakan sendiri secara lokal
 app/google-services.json
 
+# Dokumen presentasi (hanya untuk keperluan pribadi, tidak ikut repositori)
+docs/presentasi/
+
 # Hasil build dokumentasi UML (dibuat ulang oleh docs/uml/build-uml.mjs)
 docs/uml/uml-preview.html
 docs/uml/.tools/node_modules/

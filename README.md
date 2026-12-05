@@ -136,16 +136,13 @@ app/src/main/java/com/fireguard/iot/
 
 app/src/main/res/            # layout, drawable, warna, tema, string (Bahasa Indonesia)
 docs/uml/                    # dokumentasi UML (use case, activity, class, sequence)
-docs/presentasi/             # dokumen tanya-jawab presentasi (HTML + PDF)
 ```
 
 ## Dokumentasi
 
-- **UML:** [`docs/uml/README.md`](docs/uml/README.md) — use case, 7 activity
-  diagram, class diagram, 7 sequence diagram, plus hasil render
-  [`FireGuard-IoT-UML.pdf`](docs/uml/FireGuard-IoT-UML.pdf).
-- **Tanya-jawab presentasi:** [`docs/presentasi/`](docs/presentasi) — 82
-  pertanyaan beserta jawaban dalam format HTML dan PDF.
+Dokumentasi UML ada di [`docs/uml/README.md`](docs/uml/README.md): use case diagram,
+7 activity diagram, class diagram, dan 7 sequence diagram, beserta hasil render
+[`FireGuard-IoT-UML.pdf`](docs/uml/FireGuard-IoT-UML.pdf).
 
 ## Batasan yang diketahui
 
